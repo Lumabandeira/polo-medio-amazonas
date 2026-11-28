@@ -8033,5 +8033,152 @@
         "resumo": "8º Concurso de Remoção de Defensores Públicos que exclui as Defensorias do Polo Médio Amazonas de remoção em cascata"
       }
     ]
+  },
+  {
+    "edicao": 2781,
+    "data": "2026-11-27",
+    "data_formatada": "27/11/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/11/Edicao_2781-2026__publicada_em_27_novembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 2188/2026-GDPG/DPE/AM",
+        "sei": "26.0.000016879-2",
+        "sgi": "3335",
+        "categorias": [
+          "comarca",
+          "defensor",
+          "servidor"
+        ],
+        "trechos": [
+          "I - AUTORIZAR o deslocamento de Rodolfo Pinheiro Bernardo Lôbo, Defensor Público de 3ª Classe e Nathally Mota Inacio, Assessora Jurídica DPE-3, no trecho Manaus/Urucurituba/Manaus, no período de 29 de novembro a 02 de dezembro de 2026, a fim de possibilitar a participação do Defensor Público em sessão do Tribunal do Júri designada para o dia 30/11/2026, nos autos do processo nº 0001195-56.2025.8.04.7600, bem como a realização de inspeção carcerária e atendimento prisional"
+        ],
+        "resumo": "Autoriza deslocamento do Defensor Público Rodolfo Pinheiro Bernardo Lôbo e servidora Nathally Mota Inacio para Urucurituba/AM de 29/11 a 02/12/2026 para atuação em sessão de Tribunal do Júri e inspeção carcerária"
+      },
+      {
+        "numero": "Portaria Nº 2189/2026-GDPG/DPE/AM",
+        "sei": "26.0.000016860-1",
+        "sgi": "2602502",
+        "categorias": [
+          "comarca",
+          "servidor"
+        ],
+        "trechos": [
+          "I - AUTORIZAR o deslocamento de Alysson Francisco Moura Freitas, Auxiliar I de Defensoria, no trecho Manaus/Itacoatiara/Manaus, no dia 29 de novembro de 2026, a fim de realizar o transporte do Defensor Público Rodolfo Pinheiro Bernardo Lôbo e da servidora Nathally Mota Inácio até o município de Itacoatiara/AM"
+        ],
+        "resumo": "Autoriza deslocamento do servidor Alysson Francisco Moura Freitas para Itacoatiara/AM em 29/11/2026 para transporte de defensor e servidora"
+      },
+      {
+        "numero": "Portaria Nº 1225/2026-GSPG/DPE/AM",
+        "sei": null,
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "defensor",
+          "plantao",
+          "substituicao"
+        ],
+        "trechos": [
+          "Escala de substituição | Polo do Rio Negro-Solimões | Polo do Médio Amazonas",
+          "Polo do Médio Amazonas | Plantão Cível e de Família | Eliaquim Antunes de Souza Santos (R) | Pedro Henrique Pereira Paiva (R) | Emilly Bianca Ferreira dos Santos (R) | Enio Jorge Lima Barbalho Júnior (F)",
+          "Polo do Médio Amazonas | Plantão Criminal e de Custódia | Eliaquim Antunes de Souza Santos | Pedro Henrique Pereira Paiva | Emilly Bianca Ferreira dos Santos | Enio Jorge Lima Barbalho Júnior",
+          "Polo do Médio Amazonas | Assessoria | Fábio Bastos de Souza | Larice Bruce Pereira | Larice Bruce Pereira | Larice Bruce Pereira",
+          "III - DETERMINAR a seguinte escala de substituição entre os Polos e Unidades do Interior para atuarem reciprocamente como substitutos automáticos em casos de impedimento e suspeição de seus membros plantonistas"
+        ],
+        "resumo": "Altera a escala de plantão da Defensoria Pública para o 4º trimestre de 2026, incluindo defensores do Polo Médio Amazonas (Eliaquim Antunes de Souza Santos, Pedro Henrique Pereira Paiva, Emilly Bianca Ferreira dos Santos, Enio Jorge Lima Barbalho Júnior) e define escala de substituição entre polos"
+      },
+      {
+        "numero": "Resolução Nº 43/2026-CSDPEAM",
+        "sei": null,
+        "sgi": null,
+        "categorias": [
+          "defensor",
+          "estagio"
+        ],
+        "trechos": [
+          "Art. 1º CONSTITUIR Comissão Especial dos Processos Seletivos de Estágio 2026.2 promovido pela Escola Superior da Defensoria Pública do Estado do Amazonas - ESUDPAM, conforme quadro abaixo: Emilly Bianca Ferreira dos Santos | Defensora Pública – Presidente",
+          "Art. 2º CONSTITUIR Colegiado da Comissão Especial do Processo Seletivo de Estágio 2026.2 promovido pela Escola Superior da Defensoria Pública do Estado do Amazonas - ESUDPAM, conforme quadro abaixo: Elânia Cristina Fonseca do Nascimento | Defensora Pública | Danielle Mascarenhas Cunha de Almeida | Defensora Pública"
+        ],
+        "resumo": "Constitui Comissão Especial e Colegiado dos Processos Seletivos de Estágio 2026.2 com participação de defensoras do Polo Médio Amazonas (Emilly Bianca Ferreira dos Santos como presidente, Elânia Cristina Fonseca do Nascimento e Danielle Mascarenhas Cunha de Almeida)"
+      }
+    ],
+    "plantao_polo": [
+      {
+        "data_inicio": "2026-09-28",
+        "data_fim": "2026-10-04",
+        "defensor": "Eliaquim Antunes de Souza Santos (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-10-05",
+        "data_fim": "2026-10-11",
+        "defensor": "Pedro Henrique Pereira Paiva (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-10-12",
+        "data_fim": "2026-10-18",
+        "defensor": "Emilly Bianca Ferreira dos Santos (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-10-19",
+        "data_fim": "2026-10-25",
+        "defensor": "Enio Jorge Lima Barbalho Júnior (F)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-10-26",
+        "data_fim": "2026-11-01",
+        "defensor": "Pedro Henrique Pereira Paiva (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-11-02",
+        "data_fim": "2026-11-08",
+        "defensor": "Pedro Henrique Pereira Paiva (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-11-09",
+        "data_fim": "2026-11-15",
+        "defensor": "Eliaquim Antunes de Souza (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-11-16",
+        "data_fim": "2026-11-22",
+        "defensor": "Miguel Eduardo de Azevedo Martins Filho",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-11-23",
+        "data_fim": "2026-11-29",
+        "defensor": "Eliaquim Antunes de Souza (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-11-30",
+        "data_fim": "2026-12-06",
+        "defensor": "Miguel Eduardo de Azevedo Martins Filho (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-12-07",
+        "data_fim": "2026-12-13",
+        "defensor": "Enio Jorge Lima Barbalho Junior (R)",
+        "assessoria": ""
+      },
+      {
+        "data_inicio": "2026-12-14",
+        "data_fim": "2026-12-19",
+        "defensor": "Emilly Bianca Ferreira dos Santos (R)",
+        "assessoria": ""
+      }
+    ],
+    "plantao_polo_portaria": {
+      "numero": "PORTARIA Nº 2194/2026-GDPG/DPE/AM",
+      "texto": "ALTERAR a Portaria 1011/2026-GSPG/DPE/AM, publicada no Diário Oficial Eletrônico da DPE/AM, Ano 12, Edição 2.739, pág. 5, em 25 de setembro de 2026, nos seguintes termos"
+    }
   }
 ]
