@@ -8281,5 +8281,30 @@
         "resumo": "Altera a Resolução 13/2023-CSDPE/AM referente aos Órgãos de Atuação do Interior, incluindo o Polo do Médio Amazonas"
       }
     ]
+  },
+  {
+    "edicao": 2785,
+    "data": "2026-12-03",
+    "data_formatada": "03/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2785-2026__publicada_em_03_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 2088/2026-GDPG/DPE/AM",
+        "sei": "26.0.000016832-6",
+        "sgi": "2602480",
+        "categorias": [
+          "comarca"
+        ],
+        "trechos": [
+          "24/01/2027 | Domingo | PAV de Urucurituba | Urucurituba",
+          "10/12/2027 | Sexta-feira | UDI de São Sebastião do Uatumã | São Sebastião do Uatumã",
+          "12/05/2027 | Quarta-feira | PAV de Urucará | Urucará",
+          "25/04/2027 | Domingo | Polo do Médio | Itacoatiara",
+          "23/01/2027 | Sábado | UDI de Silves | Silves"
+        ],
+        "resumo": "Estabelece calendário de funcionamento em regime de plantão para unidades da Defensoria, incluindo PAVs e UDIs do Polo Médio Amazonas durante períodos específicos de 2027"
+      }
+    ]
   }
 ]
