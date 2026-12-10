@@ -821,6 +821,7 @@ REGRAS:
 - Inclua apenas portarias genuinamente relacionadas ao polo ou seus integrantes
 - Inclua TAMBÉM, mesmo sem citar o polo: (a) nomeação ou exoneração de Defensor(a) Público(a) Geral ou Subdefensor(a) Público(a) Geral; (b) designação ou delegação da função de Ordenador(a) de Despesas; (c) atos que designem, prorroguem ou encerrem um ciclo inteiro do Projeto "Adote uma Comarca" (não a troca pontual de um servidor em comarca de outro polo); (d) qualquer ato do Projeto "Expandir Presença" (faz as audiências do polo); (e) resolução do Conselho Superior (CSDPEAM) que estabelece as metas e os critérios de elegibilidade de um trimestre (meritocracia) — use "numero" no formato "Resolução nº 40/2026-CSDPEAM", categoria "meta_trimestral" e, nos "trechos", a ementa ("Estabelece as metas para o Xº trimestre…") e o Art. 1º. NÃO inclua nomeações para diretorias, assessorias ou coordenação de outros polos
 - NÃO inclua portarias que só autorizam deslocamento, transporte ou diárias de um integrante do polo para trabalhar FORA do polo (ex.: trecho Manacapuru/Novo Airão, em outro polo) — o nome do integrante sozinho não torna o ato relevante. Designações, substituições, férias e afastamentos de integrantes continuam relevantes mesmo que o destino seja outro polo
+- INCLUA, porém, portarias que ALTEREM, RETIFIQUEM, PRORROGUEM ou TORNEM SEM EFEITO o deslocamento/diárias de um integrante do polo, mesmo que o texto só cite o número da portaria original e não diga o trecho (ex.: "ALTERAR o período do deslocamento da servidora … autorizado pela Portaria n.º 967/2026-GSPG/DPE/AM"); ponha nos "trechos" a frase com o nome do integrante e o número da portaria original — o sistema confere se a original era do polo
 - Polo do Médio Solimões, Polo do Médio Madeira, Polo Baixo Amazonas, Polo do Alto Solimões, Polo do Rio Negro-Solimões, Polo do Juruá, Polo do Purus etc. são OUTROS polos — NÃO são o Polo Médio Amazonas; nunca marque "polo_medio" por causa deles
 - O texto do PDF tem duas colunas e às vezes mistura linhas de portarias vizinhas ou de uma tabela ao lado; não junte incisos de portarias diferentes numa só
 - Use "comarca" somente quando o texto citar uma das 6 cidades do polo; cidades de outros polos (Manaus, Manacapuru, Novo Airão etc.) não contam
@@ -940,7 +941,29 @@ def termos_integrantes_na_data(data_iso: str) -> list:
     return termos
 
 
-def filtrar_portarias_fora_do_polo(portarias: list, termos_extra: list | None = None) -> list:
+# Referência a outra portaria no texto: "Portaria n.º 967/2026-GSPG/DPE/AM" → ("967", "2026", "GSPG").
+_RE_REF_PORTARIA = re.compile(
+    r"Portaria\s*(?:n\.?\s*)?[º°o]?\.?\s*(\d+)\s*/\s*(\d{4})\s*[-/]?\s*([A-Z0-9]*G[A-Z]+)",
+    re.IGNORECASE,
+)
+
+
+def _chaves_portaria(texto: str) -> set:
+    return {(int(n), a, o.upper()) for n, a, o in _RE_REF_PORTARIA.findall(texto or "")}
+
+
+def _portarias_no_site() -> set:
+    """Chaves (número, ano, órgão) de todas as portarias já gravadas no JSON do site."""
+    chaves = set()
+    for ed in load_json_diario():
+        for p in ed.get("portarias_estruturadas") or []:
+            if isinstance(p, dict):
+                chaves |= _chaves_portaria(p.get("numero") or "")
+    return chaves
+
+
+def filtrar_portarias_fora_do_polo(portarias: list, termos_extra: list | None = None,
+                                   portarias_no_site: set | None = None) -> list:
     """
     Corrige dois erros recorrentes do Claude (caso real: Edição 2739, Portarias
     1744 e 1746/2026-GDPG — deslocamento da Thays, titular do polo mas designada
@@ -959,8 +982,15 @@ def filtrar_portarias_fora_do_polo(portarias: list, termos_extra: list | None = 
        Exceção: atos de interesse geral (TERMOS_RELEVANCIA_GERAL).
     `termos_extra`: termos adicionais de integrante (ex.: titulares na data da
     edição, de termos_integrantes_na_data(), ao revisar edições antigas).
+    Exceção ao item 1 (sessão de 10/12/2026): ato que altera/retifica uma portaria
+    que JÁ está no site (caso real: Portaria 1269/2026-GSPG, Edição 2786, mudou o
+    período da viagem da Larice a Urucará autorizada pela 967/2026-GSPG, mas o
+    texto da alteração não cita cidade) — a original já provou que a viagem é do polo.
+    `portarias_no_site`: chaves de _portarias_no_site() (carregado do JSON se None).
     """
     termos = list(TERMOS_GATILHO) + list(termos_extra or [])
+    if portarias_no_site is None:
+        portarias_no_site = _portarias_no_site()
     resultado = []
     for p in portarias:
         texto = " ".join([p.get("numero") or ""] + list(p.get("trechos") or []))
@@ -975,6 +1005,8 @@ def filtrar_portarias_fora_do_polo(portarias: list, termos_extra: list | None = 
             and not menciona_cidade
             and _RE_LOGISTICA.search(texto)
             and not _RE_ATO_DE_LOTACAO.search(texto)
+            and not (_chaves_portaria(" ".join(p.get("trechos") or []))
+                     - _chaves_portaria(p.get("numero") or "")) & portarias_no_site
         ):
             log.info(f"  - Descartada (viagem fora do polo): {p.get('numero')}")
             continue

@@ -63,6 +63,16 @@ docs/
 
 ---
 
+## Estado atual (sessão 65 — 10/12/2026)
+
+**Implementado nesta sessão (Diário Oficial):** incluídas à mão no JSON a Portaria 2219/2026-GDPG
+(Edição 2784, Thays no "Expandir Presença" — a automação não pegou) e a Portaria 1269/2026-GSPG
+(Edição 2786, altera o período da viagem da Larice a Urucará). Filtro corrigido: ato de
+deslocamento/diárias que altera uma portaria já presente no site não é mais descartado por não
+citar cidade (`_portarias_no_site()` em `filtrar_portarias_fora_do_polo()`); prompt ajustado.
+Testado com o texto real. Ver `docs/automacao.md`.
+**Observação:** o cron das 04:00 de Manaus tem rodado com horas de atraso no GitHub (12h–19h).
+
 ## Estado atual (sessão 64 — 27/11/2026)
 
 **Implementado nesta sessão (Viagens e Eventos):** 3ª sub-aba **🚤 Lanchas**, ao lado de Calendário

@@ -95,6 +95,16 @@ incisos de portarias vizinhas. Histórico: removidas mais 23 portarias só de ou
 conferida pela usuária), incluindo 571 e 779 (Pedro Henrique no Médio Solimões antes de vir para
 o polo) — essas duas passariam pelo filtro atual, porque o nome dele hoje é termo-gatilho.
 
+**Alteração de viagem já publicada (sessão 65, 10/12/2026):** a Portaria 1269/2026-GSPG (Edição
+2786) mudou o período da viagem da Larice a Urucará (Portaria 967/2026-GSPG, que está no site), mas
+o texto da alteração só cita o número da original, sem cidade — e o filtro de viagens a descartava.
+Agora `filtrar_portarias_fora_do_polo()` **não** descarta ato de logística que cite, nos trechos,
+uma portaria que já está no JSON do site (`_portarias_no_site()` / `_chaves_portaria()`, chave
+número + ano + órgão, ex. `(967, "2026", "GSPG")`). Alteração de viagem que ficou fora do site
+(ex.: Thays em Manacapuru) continua descartada. O prompt pede ao Claude para incluir alterações,
+retificações, prorrogações e "torna sem efeito" de deslocamento de integrante, com o número da
+original nos trechos.
+
 ### Categorias só da lista (sessão 50)
 
 `normalizar_categorias()`, chamada em `filtrar_portarias_fora_do_polo()`, tira acento/maiúsculas

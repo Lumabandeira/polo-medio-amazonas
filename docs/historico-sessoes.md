@@ -4,6 +4,22 @@
 
 ---
 
+## Sessão 65 — 10/12/2026
+
+- **Diário Oficial → conferência das edições 2784, 2786 e 2787** (02, 04 e 09/12), que não tinham
+  entrado no site. Nenhuma cita o Polo Médio Amazonas ou cidade do polo. Ficaram faltando duas:
+  - **Portaria 2219/2026-GDPG** (Edição 2784): inclui a Thays e mais 14 defensores no
+    "Expandir Presença" — ato de interesse geral que a automação deveria ter pegado (causa não
+    verificada; sem acesso ao log do Actions nesta máquina). Incluída à mão no JSON.
+  - **Portaria 1269/2026-GSPG** (Edição 2786): altera o período da viagem da Larice a Urucará
+    (Portaria 967/2026) — descartada pelo filtro de viagens porque o texto não cita cidade.
+    Incluída à mão no JSON, e o filtro foi corrigido: ato de logística que cita portaria já
+    presente no site não é mais descartado (`_portarias_no_site()`), e o prompt pede essas
+    alterações. Testado com o texto real (1269 entra; 1744 da Thays em Manacapuru e uma alteração
+    dela continuam fora).
+  - Edição 2787: só falsos positivos (Emilly no anexo do plantão da Capital, semana já passada;
+    homônimos numa lista de candidatos).
+
 ## Sessão 64 — 27/11/2026
 
 - **Bugfix na virada do ano (Escala Semanal / Designações diárias):** `getTitularForDPOnDay()`

@@ -8283,6 +8283,28 @@
     ]
   },
   {
+    "edicao": 2784,
+    "data": "2026-12-02",
+    "data_formatada": "02/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2784-2026__publicada_em_02_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 2219/2026-GDPG/DPE/AM",
+        "sei": "25.0.000013303-8",
+        "sgi": null,
+        "categorias": [
+          "projeto",
+          "defensor"
+        ],
+        "trechos": [
+          "INCLUIR os Defensores Públicos Melissa Souza Credie Borborema, Thays Lidianne Campos de Azevedo Pereira , Adriana Monteiro Ramos Tenuta, Clóvis Roberto Soares Muniz Barreto, Danielle Mascarenhas Cunha de Almeida, Enale de Castro Coutinho, Erica Andrade de Oliveira, Everton Sarraff Nascimento, Glauceliana Abaruque de Oliveira e Soares Gomes, Monalysa Helena Lima Façanha, Rachel Phanuelly Marinho e Silva, Stefany Coimbra Schmidt, Thatiana David Borges e Maurílio Casas Maia e Denise D'Albuquerque Veiga Lima na Portaria n.º 1927/2025- GDPG/DPE/AM, publicada no Diário Oficial Eletrônico da DPE/AM em 13 de outubro de 2025, Ano 11, Edição 2514, Pág. 1-2 de 30, para compor a equipe de membros atuantes no Projeto- Piloto “Expandir Presença, Garantir Direitos”, sob coordenação da Defensora Pública Karlla Alynne Queiroz D'Oliveira."
+        ],
+        "resumo": "Inclui a Defensora Thays e outros 14 defensores no Projeto-Piloto 'Expandir Presença, Garantir Direitos'"
+      }
+    ]
+  },
+  {
     "edicao": 2785,
     "data": "2026-12-03",
     "data_formatada": "03/12/2026",
@@ -8304,6 +8326,27 @@
           "23/01/2027 | Sábado | UDI de Silves | Silves"
         ],
         "resumo": "Estabelece calendário de funcionamento em regime de plantão para unidades da Defensoria, incluindo PAVs e UDIs do Polo Médio Amazonas durante períodos específicos de 2027"
+      }
+    ]
+  },
+  {
+    "edicao": 2786,
+    "data": "2026-12-04",
+    "data_formatada": "04/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2786-2026__publicada_em_04_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 1269/2026-GSPG/DPE/AM",
+        "sei": "26.0.000013028-0",
+        "sgi": "2716",
+        "categorias": [
+          "servidor"
+        ],
+        "trechos": [
+          "I - ALTERAR o período do deslocamento da servidora pública Larice Bruce Pereira autorizado pela Portaria n.º 967/2026-GSPG/DPE/AM, publicada no D.O.E DPE/AM ano 12, edição 2731, pág. 03/24, no dia 15.09.2026, de 28.09.2026 a 03.10.2026 para 28.09.2026 a 02.10.2026."
+        ],
+        "resumo": "Altera o período do deslocamento da servidora Larice Bruce a Urucará (Portaria 967/2026) para 28/09 a 02/10/2026"
       }
     ]
   }
