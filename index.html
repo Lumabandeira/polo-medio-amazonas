@@ -653,16 +653,6 @@
             padding: 2px 10px; font-size: 0.82em; color: #334155;
         }
         .resumo-continua { font-size: 0.8em; color: var(--text-secondary); font-style: italic; }
-        /* Designações por área: períodos dentro do ano */
-        .area-periodo { display: block; line-height: 1.5; }
-        .area-periodo + .area-periodo { margin-top: 4px; }
-        .area-periodo small { color: var(--text-secondary); }
-        .area-periodo.passado { color: var(--text-secondary); }
-        .area-periodo.atual strong::after {
-            content: 'atual'; margin-left: 6px; font-size: 0.7em; font-weight: 700;
-            background: #dcfce7; color: #166534; border-radius: 999px; padding: 1px 7px;
-            vertical-align: middle;
-        }
 
         .month-selector h3 {
             font-size: 1.5em;
@@ -6554,6 +6544,16 @@
         // Lista fixa (não usa MONTH_IDS_PT aqui — essa const só é declarada mais abaixo no arquivo)
         let filtroListaMes = _MES_IDS_DESIG[_desigMesPadrao(desigAno)];
 
+        // A barra de ano aparece em todas as abas da seção, menos em Defensorias
+        // (que mostra só as designações vigentes hoje, sem separar por ano).
+        function _mostrarDesigAnoBar(tabName) {
+            const bar = document.getElementById('desig-ano-bar');
+            if (!bar) return;
+            const temAno = ['calendario', 'lista-substituicoes', 'detalhes', 'designacoes-periodo'].includes(tabName);
+            bar.style.display = temAno ? 'flex' : 'none';
+            if (temAno) _renderDesigAnoBar();
+        }
+
         function _renderDesigAnoBar() {
             const box = document.getElementById('desig-ano-btns');
             if (!box) return;
@@ -6580,7 +6580,6 @@
             renderDesignacoes();
             renderListaSubstituicoes();
             renderDetalhesAfastamentos();
-            if (typeof renderDefensorias === 'function') renderDefensorias();
         }
 
         // Primeiro e último dia (ISO) de um registro que caem dentro do ano, ou null.
@@ -6637,6 +6636,7 @@
             document.getElementById(tabName).classList.add('active');
             const btnAtivo = event.target.closest('.tab-button');
             if (btnAtivo) btnAtivo.classList.add('active');
+            _mostrarDesigAnoBar(tabName);
 
 
             if (tabName === 'calendario') {
@@ -8285,8 +8285,7 @@
                     }
                 });
 
-                const anoBar = document.getElementById('desig-ano-bar');
-                if (anoBar) { anoBar.style.display = 'flex'; _renderDesigAnoBar(); }
+                _mostrarDesigAnoBar(tabName);
 
                 if (tabName === 'calendario') renderCalendar();
                 if (tabName === 'designacoes-periodo') {
@@ -11708,54 +11707,21 @@
             document.getElementById('defensores-content').innerHTML = html;
 
             const isAdmin = isAdminDefensores;
-            // Designações por área no ano escolhido na barra de ano: cada DP lista quem foi/é
-            // titular dentro do ano, com o período. No ano corrente marca quem está "atual".
-            const anoSel   = desigAno;
-            const anoIni   = `${anoSel}-01-01`, anoFim = `${anoSel}-12-31`;
-            const todayIso = _isoLocal(today);
-            const ehAnoAtual = anoSel === today.getFullYear();
-            const fmtDM = iso => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
-            const diaAntes = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - 1); return _isoLocal(d); };
-            function periodosNoAno(dpKey) {
-                const hist = [...(defensorias[dpKey].historico_titulares || [])]
-                    .sort((a, b) => (a.inicio || '').localeCompare(b.inicio || ''));
-                const out = [];
-                hist.forEach((h, i) => {
-                    if (!h.inicio) return;
-                    // Quando o próximo começa no mesmo dia em que este termina, este vai até a véspera
-                    const prox = hist[i + 1];
-                    let fim = h.fim || null;
-                    if (fim && prox && prox.inicio && prox.inicio <= fim) fim = diaAntes(prox.inicio);
-                    if (fim && fim < h.inicio) return;
-                    if (h.inicio > anoFim || (fim && fim < anoIni)) return;
-                    out.push({ defensor: h.defensor, inicio: h.inicio, fim });
-                });
-                return out;
-            }
-            let tableHtml = `<h2>📍 Designações por Área — ${anoSel}</h2>`
-                          + `<p style="margin:-6px 0 12px;color:var(--text-secondary);font-size:0.9em;">${ehAnoAtual ? 'Quem atua em cada Defensoria ao longo do ano; a designação vigente hoje está marcada como <strong>atual</strong>.' : (anoSel > today.getFullYear() ? `Previsão para ${anoSel} com base nas designações cadastradas até hoje.` : `Histórico de quem atuou em cada Defensoria em ${anoSel}.`)}</p>`
+            let tableHtml = `<h2>📍 Designações Atuais (${today.getFullYear()})</h2>`
                           + `<div style="overflow-x:auto"><table style="min-width:600px"><thead><tr><th style="width:28%">Órgão de Atuação</th><th style="min-width:260px">Defensor Público</th><th style="width:28%">Área de Atuação</th>${isAdmin ? '<th style="width:44px;display:none" class="col-editar-dp"></th>' : ''}</tr></thead><tbody>`;
+            // Designações vigentes hoje (não depende da barra de ano da seção)
             Object.keys(defensorias).sort(_dpCmp).forEach(dpKey => {
                 const dp  = defensorias[dpKey];
-                const pers = periodosNoAno(dpKey);
-                let cel;
-                if (!pers.length) {
-                    cel = '<em>(Vaga)</em>';
-                } else {
-                    const anoTodo = pers.length === 1 && pers[0].inicio <= anoIni && (!pers[0].fim || pers[0].fim >= anoFim);
-                    cel = pers.map(p => {
-                        const nome = p.defensor ? esc(defensores[p.defensor]?.nome || p.defensor) : '<em>(Vaga)</em>';
-                        const vigente = ehAnoAtual && p.inicio <= todayIso && (!p.fim || p.fim >= todayIso);
-                        const passado = ehAnoAtual && p.fim && p.fim < todayIso;
-                        const deTxt  = p.inicio > anoIni ? fmtDM(p.inicio) : null;
-                        const ateTxt = p.fim && p.fim < anoFim ? fmtDM(p.fim) : null;
-                        const per = anoTodo ? '' : (deTxt && ateTxt ? `${deTxt} a ${ateTxt}` : deTxt ? `a partir de ${deTxt}` : ateTxt ? `até ${ateTxt}` : 'ano todo');
-                        const cls = vigente ? ' atual' : passado ? ' passado' : '';
-                        return `<span class="area-periodo${cls}"><strong>${nome}</strong>${per ? `<br><small>${per}</small>` : ''}</span>`;
-                    }).join('');
-                }
+                const tit = getCurrentTitular(dpKey);
+                const titNome = tit ? esc(defensores[tit]?.nome || tit) : '<em>(Vaga)</em>';
+                const fut = getFutureTitular(dpKey);
+                const futNomeRaw = fut ? (defensores[fut.defensor]?.nome || fut.defensor) : null;
+                const titAtualRaw = tit ? (defensores[tit]?.nome || tit) : null;
+                const futNote = (futNomeRaw && futNomeRaw !== titAtualRaw)
+                    ? `<br><span style="color:var(--text-secondary);font-size:0.8em;font-style:italic;">A partir de ${fmtDate(fut.inicio)}: ${esc(futNomeRaw)}</span>`
+                    : '';
                 const btnEdit = isAdmin ? `<td class="cel-editar-dp" style="display:none"><button class="btn-editar" style="padding:4px 8px;font-size:0.8em;" onclick="abrirModalTitulares('${dpKey}')">✏️</button></td>` : '';
-                tableHtml += `<tr><td>${esc(dp.nome)}</td><td style="white-space:nowrap">${cel}</td><td>${esc(dp.area)}</td>${btnEdit}</tr>`;
+                tableHtml += `<tr><td>${esc(dp.nome)}</td><td style="white-space:nowrap">${titNome}${futNote}</td><td>${esc(dp.area)}</td>${btnEdit}</tr>`;
             });
             tableHtml += '</tbody></table></div>';
             document.getElementById('defensorias-table-content').innerHTML = tableHtml;

@@ -66,8 +66,8 @@ docs/
 ## Estado atual (sessão 66 — 10/12/2026)
 
 **Implementado nesta sessão (Designações, Férias e Folgas → 2027):** barra "📆 Ano" abaixo das
-abas (2026 | 2027, `desigAno`/`setDesigAno()`) que vale para todas as abas da seção. Defensorias
-virou "Designações por Área — {ano}" (titulares de cada DP no ano, com período e selo "atual");
+abas (2026 | 2027, `desigAno`/`setDesigAno()`) que vale para todas as abas da seção, **menos Defensorias**
+(a pedido da usuária: continua só com as designações vigentes hoje e a barra fica oculta nela);
 Lista de Substituições e Resumo de Afastamentos filtram pelo ano (afastamento que atravessa a
 virada aparece nos dois; Resumo soma dias por tipo); Designações diárias geram as semanas do ano
 (`_semanasDoAno()`); Calendário usa a mesma barra. Testado no navegador local com afastamentos

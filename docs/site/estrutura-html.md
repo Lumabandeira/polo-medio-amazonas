@@ -73,13 +73,12 @@ azul-clara; ativa = gradiente azul (mesmo do botão do topo); hover sobe 2px. No
 
 **Ano de referência (sessão 66, 10/12/2026):** barra `#desig-ano-bar` logo abaixo das abas, só
 nesta seção (`showSection()`/`showLanding()` escondem nas outras). Um único ano (`desigAno`,
-guardado em `sessionStorage['pma-desig-ano']`) vale para todas as abas; anos oferecidos de 2026 até
+guardado em `sessionStorage['pma-desig-ano']`) vale para todas as abas, menos Defensorias; anos oferecidos de 2026 até
 o ano seguinte ao atual (`_desigAnosDisponiveis()`). `setDesigAno(ano)` redesenha tudo. Mês aberto
 por padrão: o mês atual no ano corrente, janeiro nos demais (`_desigMesPadrao()`).
-- **Defensorias → "Designações por Área — {ano}"** (era "Designações Atuais (2026)"): cada DP lista
-  quem foi/é titular dentro do ano, com o período (quando o próximo titular começa no mesmo dia do
-  `fim` do anterior, o anterior vai até a véspera). No ano corrente o vigente ganha selo "atual".
-  Os cartões "Defensores Públicos" continuam mostrando a situação de hoje.
+- **Defensorias não usa o ano:** a barra fica oculta nessa aba (`_mostrarDesigAnoBar()`), e a
+  tabela "Designações Atuais ({ano de hoje})" mostra só o titular vigente hoje (+ "A partir de…"
+  quando há designação futura). A usuária pediu assim em 10/12/2026, depois de ver a versão por ano.
 - **Calendário:** os botões 2026/2027 próprios saíram; "Próximo mês" em dezembro troca o ano da seção.
 - **Lista de Substituições / Resumo de Afastamentos:** só registros que tocam o ano
   (`_recorteNoAno()`); o que começou no ano anterior entra em janeiro com "continua de {ano}".
