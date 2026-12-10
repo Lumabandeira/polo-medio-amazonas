@@ -3565,6 +3565,15 @@
             overflow: hidden;
         }
 
+        .dp-coord-aviso {
+            margin: 0 0 10px;
+            font-size: 0.82em;
+            color: #1e40af;
+            background: #eff6ff;
+            border-left: 3px solid #3b82f6;
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
         .dp-section-header {
             background: #f8fafc;
             padding: 10px 16px;
@@ -5727,6 +5736,7 @@
                     <span class="dp-section-area"> — ${dpArea}</span>
                 </div>
                 <div class="dp-section-body">
+                    ${dpKey === DP_COORD ? `<p class="dp-coord-aviso">ℹ️ Na Coordenação, a cobertura pode começar antes ou terminar depois do afastamento (ex.: o substituto fica até o fim de semana).</p>` : ''}
                     <div class="dp-substitutos-container"></div>
                     <button type="button" class="btn-add-sub"
                         onclick="adicionarSubstitutoRow('${dpKey}','${defensorAusente}')">
@@ -6448,12 +6458,16 @@
                 // Validar datas de cobertura dos substitutos
                 for (const desig of (dados.designacoes_dp || [])) {
                     const dpNome = dpDisplayLabel(desig.dp);
+                    // Coordenação do Polo: a cobertura pode começar antes ou terminar depois do
+                    // afastamento (ex.: Portaria 620/2026 — Ênio de 17 a 30/08 com a Emilly
+                    // afastada até 28/08). Só para a Coordenação; nas DPs a regra continua.
+                    const coberturaLivre = desig.dp === DP_COORD;
                     for (const sub of (desig.substitutos || [])) {
                         if (!sub.substituto) continue;
-                        if (sub.data_inicio && sub.data_inicio < dados.data_inicio) {
+                        if (!coberturaLivre && sub.data_inicio && sub.data_inicio < dados.data_inicio) {
                             mostrarAlertaErro('O início da substituição não pode ser anterior ao início do afastamento (' + dados.data_inicio + ').'); return;
                         }
-                        if (sub.data_fim && sub.data_fim > dados.data_fim) {
+                        if (!coberturaLivre && sub.data_fim && sub.data_fim > dados.data_fim) {
                             mostrarAlertaErro('O fim da substituição não pode ser posterior ao fim do afastamento (' + dados.data_fim + ').'); return;
                         }
                         if (sub.data_inicio && sub.data_fim && sub.data_fim < sub.data_inicio) {

@@ -72,6 +72,9 @@ Lista de Substituições e Resumo de Afastamentos filtram pelo ano (afastamento 
 virada aparece nos dois; Resumo soma dias por tipo); Designações diárias geram as semanas do ano
 (`_semanasDoAno()`); Calendário usa a mesma barra. Testado no navegador local com afastamentos
 simulados (28/12/2026–15/01/2027 e mar/2027), desktop e 375px. Ver `docs/site/estrutura-html.md`.
+**Coordenação → cobertura livre:** só para a Coordenação do Polo, o período do substituto pode
+começar antes ou terminar depois do afastamento (caso real: Portaria 620/2026, Ênio 17–30/08 com a
+Emilly afastada até 28/08). Nas DPs a regra continua. Testado com Firestore simulado.
 **Grupos A/B a partir de 2027** (pedido da usuária): A = 1ª, 3ª, 5ª DP e B = 2ª, 4ª, 6ª DP
 (5ª e 6ª trocaram); 07–10/01/2027 = A, 11–17/01 = B, alternando. 2026 inalterado. `GRUPOS_A_PARTIR`
 / `_grupoDaDP()`; `getWeekGroup()` ancorado em 04/01/2027. Silves (11ª/12ª) mantida como em 2026.

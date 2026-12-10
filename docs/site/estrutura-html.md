@@ -165,6 +165,12 @@ Substituições (rótulo "Coordenação do Polo" via `dpDisplayLabel()`).
 - **Ordenação:** chave não numérica — use `_dpCmp`/`_dpOrdem()` (coord = 99) em vez de
   `parseInt(a) - parseInt(b)` ao ordenar chaves de `defensorias`. Constante `DP_COORD`.
 - **Fica de fora** (listas fixas de DPs): Escala Semanal, Audiências, Atribuições, alternância A/B.
+- **Cobertura livre (desde 10/12/2026):** só na Coordenação, o período do substituto pode começar
+  antes ou terminar depois do afastamento do titular (ex.: Portaria 620/2026 — Ênio de 17 a 30/08
+  com a Emilly afastada até 28/08: o substituto fica até o fim de semana). `salvarAfastamentoFirestore()`
+  pula as duas checagens de limite quando `desig.dp === DP_COORD` (fim ≥ início e sobreposição entre
+  substitutos continuam valendo). Aviso azul `.dp-coord-aviso` no bloco da Coordenação do formulário.
+  Lista de Substituições/popup mostram o período da portaria; o Calendário marca só os dias do afastamento.
 - Afastamentos gravados antes da sessão 55 não têm a coordenação em `designacoes_dp`; é preciso
   reeditá-los para registrar quem assumiu.
 
