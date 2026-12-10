@@ -71,6 +71,25 @@ azul-clara; ativa = gradiente azul (mesmo do botão do topo); hover sobe 2px. No
 - Os 3 sinos de notificação que ficavam entre os cartões foram removidos na sessão 50 (ver
   `docs/automacao.md`).
 
+**Ano de referência (sessão 66, 10/12/2026):** barra `#desig-ano-bar` logo abaixo das abas, só
+nesta seção (`showSection()`/`showLanding()` escondem nas outras). Um único ano (`desigAno`,
+guardado em `sessionStorage['pma-desig-ano']`) vale para todas as abas; anos oferecidos de 2026 até
+o ano seguinte ao atual (`_desigAnosDisponiveis()`). `setDesigAno(ano)` redesenha tudo. Mês aberto
+por padrão: o mês atual no ano corrente, janeiro nos demais (`_desigMesPadrao()`).
+- **Defensorias → "Designações por Área — {ano}"** (era "Designações Atuais (2026)"): cada DP lista
+  quem foi/é titular dentro do ano, com o período (quando o próximo titular começa no mesmo dia do
+  `fim` do anterior, o anterior vai até a véspera). No ano corrente o vigente ganha selo "atual".
+  Os cartões "Defensores Públicos" continuam mostrando a situação de hoje.
+- **Calendário:** os botões 2026/2027 próprios saíram; "Próximo mês" em dezembro troca o ano da seção.
+- **Lista de Substituições / Resumo de Afastamentos:** só registros que tocam o ano
+  (`_recorteNoAno()`); o que começou no ano anterior entra em janeiro com "continua de {ano}".
+  Botões de mês mostram a quantidade. Resumo ganhou chips com o total de dias por tipo no ano.
+- **Designações diárias:** semanas de `_semanasDoAno(ano)` — 1ª semana começa no dia seguinte ao
+  recesso de janeiro; grupo A/B pela segunda-feira (`getWeekGroup`, contínuo desde 05/01/2026).
+- A Escala Semanal **ainda** é só de 2026 (mesma grade fixa antiga).
+- **Grupos A/B por período:** destaque e pares da Escala usam `_grupoDaDP(dp, data)` (nunca
+  `dp.group` direto) — em 2027+ a 5ª DP é do Grupo A e a 6ª do B (`GRUPOS_A_PARTIR`).
+
 **Recesso forense** (mesma constante `RECESSOS_FORENSES` da Escala Semanal, `_recessoDoDia()`):
 - Designações diárias (`generateWeekTableHTML()`): o dia do recesso tem cabeçalho "⚖️ Recesso" e
   todas as DPs mostram "⚖️ Recesso" (`.recesso-cell`, cinza, sem destaque de alternância); a

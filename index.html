@@ -607,6 +607,63 @@
         .cal-year-btn:hover { background: var(--primary-color); color: #fff; }
         .cal-year-btn.active { background: var(--primary-color); color: #fff; }
 
+        /* Ano de referência de "Designações, Férias e Folgas" (barra abaixo das abas) */
+        #desig-ano-bar {
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 20px;
+            background: #eff6ff;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .desig-ano-label { font-weight: 700; color: #1e3a8a; }
+        .desig-ano-btns {
+            display: inline-flex;
+            background: #fff;
+            border: 2px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .desig-ano-btn {
+            border: none;
+            background: transparent;
+            color: #1e3a8a;
+            font-weight: 700;
+            font-size: 1em;
+            padding: 6px 22px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s;
+        }
+        .desig-ano-btn:hover { background: #dbeafe; }
+        .desig-ano-btn.active { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: #fff; }
+        .desig-ano-btn .desig-ano-hoje { font-size: 0.7em; font-weight: 600; opacity: 0.85; margin-left: 4px; }
+        .desig-ano-dica { color: var(--text-secondary); font-size: 0.85em; }
+        @media (max-width: 768px) {
+            #desig-ano-bar { padding: 8px 12px; gap: 8px; }
+            .desig-ano-dica { flex-basis: 100%; }
+            .desig-ano-btn { padding: 6px 16px; }
+        }
+        /* Resumo de Afastamentos: totais de dias no ano */
+        .resumo-totais { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px 20px; }
+        .resumo-total-chip {
+            background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px;
+            padding: 2px 10px; font-size: 0.82em; color: #334155;
+        }
+        .resumo-continua { font-size: 0.8em; color: var(--text-secondary); font-style: italic; }
+        /* Designações por área: períodos dentro do ano */
+        .area-periodo { display: block; line-height: 1.5; }
+        .area-periodo + .area-periodo { margin-top: 4px; }
+        .area-periodo small { color: var(--text-secondary); }
+        .area-periodo.passado { color: var(--text-secondary); }
+        .area-periodo.atual strong::after {
+            content: 'atual'; margin-left: 6px; font-size: 0.7em; font-weight: 700;
+            background: #dcfce7; color: #166534; border-radius: 999px; padding: 1px 7px;
+            vertical-align: middle;
+        }
+
         .month-selector h3 {
             font-size: 1.5em;
             color: var(--primary-color);
@@ -3756,6 +3813,13 @@
             <button id="tab-btn-diario" class="tab-button" onclick="showTab('diario-oficial')"><span class="tab-ico">📰</span><span class="tab-tit">Diário Oficial</span><span class="tab-desc">Portarias do polo</span></button>
         </div>
 
+        <!-- Ano de referência de "Designações, Férias e Folgas" — vale para todas as abas -->
+        <div id="desig-ano-bar" style="display:none">
+            <span class="desig-ano-label">📆 Ano</span>
+            <div id="desig-ano-btns" class="desig-ano-btns"></div>
+            <span class="desig-ano-dica">Todas as abas abaixo mostram o ano escolhido</span>
+        </div>
+
         <!-- Tab: Defensorias -->
         <div id="designacoes" class="tab-content active">
             <div class="card">
@@ -3822,11 +3886,6 @@
             <div class="card">
                 <h2 id="cal-titulo">📅 Calendário de Afastamentos dos Defensores 2026</h2>
 
-                <div id="cal-year-selector" style="display:flex;gap:8px;margin-bottom:12px;">
-                    <button id="btn-ano-2026" onclick="switchYear(2026)" class="cal-year-btn active">2026</button>
-                    <button id="btn-ano-2027" onclick="switchYear(2027)" class="cal-year-btn">2027</button>
-                </div>
-
                 <div class="month-selector">
                     <button onclick="changeMonth(-1)">← Mês Anterior</button>
                     <h3 id="current-month">Janeiro 2026</h3>
@@ -3840,7 +3899,7 @@
         <!-- Tab: Lista de Substituições -->
         <div id="lista-substituicoes" class="tab-content">
             <div class="card">
-                <h2>📋 Lista de Substituições</h2>
+                <h2 id="lista-subs-titulo">📋 Lista de Substituições 2026</h2>
                 <div style="margin-bottom:16px">
                     <label for="filtro-lista-dp" style="font-weight:600;margin-right:8px;color:var(--text-primary)">Filtrar por DP:</label>
                     <select id="filtro-lista-dp" onchange="filtroListaDP = this.value || null; renderListaSubstituicoes()" style="padding:6px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:0.95em;color:var(--text-primary);background:#fff;cursor:pointer">
@@ -3869,7 +3928,7 @@
         <!-- Tab: Detalhes de Afastamentos -->
         <div id="detalhes" class="tab-content">
             <div class="card">
-                <h2>📊 Resumo de Afastamentos</h2>
+                <h2 id="resumo-af-titulo">📊 Resumo de Afastamentos 2026</h2>
                 <div id="detalhes-container">
                     <p style="text-align:center;padding:20px;color:var(--text-secondary);">⏳ Carregando...</p>
                 </div>
@@ -3879,7 +3938,7 @@
         <!-- Tab: Designações diárias -->
         <div id="designacoes-periodo" class="tab-content">
             <div class="card">
-                <h2>📅 Designações Diárias 2026</h2>
+                <h2 id="desig-diarias-titulo">📅 Designações Diárias 2026</h2>
                 <p style="margin-bottom: 20px; color: var(--text-secondary);">Designações diárias dos Defensores Públicos organizadas por período, com visualização de todas as 12 DPs.</p>
                 
                 <!-- Botões de Filtro por Mês - gerados dinamicamente -->
@@ -6464,12 +6523,74 @@
             }
         }
 
-        let currentMonth = new Date().getMonth(); // mês vigente (0=Jan … 11=Dez)
-        let currentYear  = new Date().getFullYear();
+        // ── Ano de referência de "Designações, Férias e Folgas" ──────────────
+        // Um único ano vale para todas as abas da seção (Defensorias, Calendário,
+        // Lista de Substituições, Resumo e Designações diárias). Anos oferecidos:
+        // de 2026 (início do site) até o ano seguinte ao atual.
+        const DESIG_ANO_INICIAL = 2026;
+        function _desigAnosDisponiveis() {
+            const fim = Math.max(DESIG_ANO_INICIAL + 1, new Date().getFullYear() + 1);
+            const anos = [];
+            for (let a = DESIG_ANO_INICIAL; a <= fim; a++) anos.push(a);
+            return anos;
+        }
+        let desigAno = (() => {
+            const salvo = parseInt(sessionStorage.getItem('pma-desig-ano'), 10);
+            const anos = _desigAnosDisponiveis();
+            if (anos.includes(salvo)) return salvo;
+            const hoje = new Date().getFullYear();
+            return Math.min(Math.max(hoje, anos[0]), anos[anos.length - 1]);
+        })();
+        // Mês aberto por padrão num ano: o mês atual no ano corrente; janeiro nos demais.
+        function _desigMesPadrao(ano) {
+            return ano === new Date().getFullYear() ? new Date().getMonth() : 0;
+        }
+        const _MES_IDS_DESIG = ['janeiro','fevereiro','marco','abril','maio','junho',
+            'julho','agosto','setembro','outubro','novembro','dezembro'];
+
+        let currentMonth = _desigMesPadrao(desigAno); // 0=Jan … 11=Dez
+        let currentYear  = desigAno;
         let filtroListaDP = null;
         // Lista fixa (não usa MONTH_IDS_PT aqui — essa const só é declarada mais abaixo no arquivo)
-        let filtroListaMes = ['janeiro','fevereiro','marco','abril','maio','junho',
-            'julho','agosto','setembro','outubro','novembro','dezembro'][new Date().getMonth()];
+        let filtroListaMes = _MES_IDS_DESIG[_desigMesPadrao(desigAno)];
+
+        function _renderDesigAnoBar() {
+            const box = document.getElementById('desig-ano-btns');
+            if (!box) return;
+            const hoje = new Date().getFullYear();
+            box.innerHTML = _desigAnosDisponiveis().map(a =>
+                `<button type="button" class="desig-ano-btn${a === desigAno ? ' active' : ''}" onclick="setDesigAno(${a})">${a}${a === hoje ? '<span class="desig-ano-hoje">(atual)</span>' : ''}</button>`
+            ).join('');
+        }
+
+        // Troca o ano de toda a seção. `manterMes` = true quando a troca vem da
+        // navegação de mês do Calendário (dez → jan), que já ajustou currentMonth.
+        function setDesigAno(ano, manterMes) {
+            ano = parseInt(ano, 10);
+            if (!ano) return;
+            const mudou = ano !== desigAno;
+            desigAno = ano;
+            sessionStorage.setItem('pma-desig-ano', String(ano));
+            currentYear = ano;
+            if (!manterMes) currentMonth = _desigMesPadrao(ano);
+            filtroListaMes = _MES_IDS_DESIG[manterMes ? currentMonth : _desigMesPadrao(ano)];
+            _renderDesigAnoBar();
+            renderCalendar();
+            if (!mudou) return;
+            renderDesignacoes();
+            renderListaSubstituicoes();
+            renderDetalhesAfastamentos();
+            if (typeof renderDefensorias === 'function') renderDefensorias();
+        }
+
+        // Primeiro e último dia (ISO) de um registro que caem dentro do ano, ou null.
+        function _recorteNoAno(inicio, fim, ano) {
+            if (!inicio) return null;
+            const ini = String(ano) + '-01-01', fin = String(ano) + '-12-31';
+            const f = fim || inicio;
+            if (f < ini || inicio > fin) return null;
+            return { inicio: inicio < ini ? ini : inicio, fim: f > fin ? fin : f };
+        }
 
         function filterByMonth(month) {
             // Ocultar todas as seções de mês
@@ -6530,7 +6651,7 @@
             
             // Se abrir a aba de designações semanais, abrir no mês vigente
             if (tabName === 'designacoes-periodo') {
-                filterByMonth(MONTH_IDS_PT[new Date().getMonth()]);
+                filterByMonth(MONTH_IDS_PT[_desigMesPadrao(desigAno)]);
                 // Garantir que a função seja executada quando a aba for aberta
                 setTimeout(() => {
                     removeWeekendHighlightsFromRows();
@@ -6572,6 +6693,11 @@
                 if (!jsonOverrideMap[ev.id]) registros.push(ev);
             });
 
+            // Só o ano escolhido na barra (afastamento que atravessa a virada conta nos dois anos)
+            const anoSel = desigAno;
+            const tituloResumo = document.getElementById('resumo-af-titulo');
+            if (tituloResumo) tituloResumo.textContent = `📊 Resumo de Afastamentos ${anoSel}`;
+
             if (registros.length === 0) {
                 container.innerHTML = '<p style="text-align:center;padding:20px;color:var(--text-secondary);">Nenhum afastamento registrado.</p>';
                 return;
@@ -6582,6 +6708,7 @@
             registros.forEach(reg => {
                 const defKey = reg.defensor || '';
                 if (!defKey || defKey.includes('vaga')) return;
+                if (!_recorteNoAno(reg.data_inicio, reg.data_fim, anoSel)) return;
                 if (!porDefensor[defKey]) porDefensor[defKey] = [];
                 porDefensor[defKey].push(reg);
             });
@@ -6600,18 +6727,28 @@
                 const nomeCompleto = defInfo.nome || defKey;
                 const emoji = DEFENSOR_EMOJI[defKey] || '⚫';
 
-                // Agrupa afastamentos por ano-mês de início
+                // Agrupa afastamentos por mês de início dentro do ano (o que veio do ano
+                // anterior entra em janeiro) e soma os dias de cada tipo dentro do ano.
                 const porAnoMes = {};
+                const diasPorTipo = {};
                 afasts.forEach(reg => {
                     const inicio = reg.data_inicio || '';
                     if (!inicio) return;
-                    const [ano, mes] = inicio.split('-');
-                    const chave = `${ano}-${mes}`;
+                    const rec = _recorteNoAno(inicio, reg.data_fim, anoSel);
+                    if (!rec) return;
+                    const mes = parseInt(inicio.slice(0, 4), 10) < anoSel ? '01' : inicio.split('-')[1];
+                    const chave = `${anoSel}-${mes}`;
                     if (!porAnoMes[chave]) porAnoMes[chave] = [];
                     porAnoMes[chave].push(reg);
+                    const tipoT = reg.tipo === 'outro' ? (reg.tipo_custom || 'Outro') : (TIPO_LABELS[reg.tipo] || reg.tipo || 'Folga');
+                    const dias = Math.round((new Date(rec.fim + 'T12:00:00') - new Date(rec.inicio + 'T12:00:00')) / 86400000) + 1;
+                    diasPorTipo[tipoT] = (diasPorTipo[tipoT] || 0) + dias;
                 });
 
                 html += `<h3 style="margin-top:24px;margin-bottom:8px">${emoji} ${nomeCompleto}</h3>`;
+                const chips = Object.keys(diasPorTipo).sort().map(t =>
+                    `<span class="resumo-total-chip">${t}: <strong>${diasPorTipo[t]}</strong> dia${diasPorTipo[t] === 1 ? '' : 's'}</span>`).join('');
+                if (chips) html += `<div class="resumo-totais">${chips}</div>`;
                 html += `<ul style="margin-left:20px;margin-bottom:20px">`;
 
                 Object.keys(porAnoMes).sort().forEach(chave => {
@@ -6635,7 +6772,7 @@
                 html += `</ul>`;
             });
 
-            container.innerHTML = html || '<p style="color:var(--text-secondary)">Nenhum afastamento encontrado.</p>';
+            container.innerHTML = html || `<p style="text-align:center;padding:20px;color:var(--text-secondary)">Nenhum afastamento registrado em ${anoSel}.</p>`;
         }
 
         // Monta as linhas (uma por DP × substituto) de um afastamento inteiro, com todos
@@ -6751,14 +6888,20 @@
                 return nA.localeCompare(nB);
             });
 
-            // Agrupa por mês de início
+            // Agrupa por mês de início, só no ano escolhido. Afastamento que começou no
+            // ano anterior e continua neste entra em janeiro (marcado "continua de …").
+            const anoSel = desigAno;
+            const tituloLista = document.getElementById('lista-subs-titulo');
+            if (tituloLista) tituloLista.textContent = `📋 Lista de Substituições ${anoSel}`;
             const porMes = {};
             registrosFiltrados.forEach(item => {
                 const inicio = item.reg.data_inicio || '';
                 if (!inicio) return;
-                const mesNum = parseInt(inicio.split('-')[1], 10);
+                if (!_recorteNoAno(inicio, item.reg.data_fim, anoSel)) return;
+                const veioDoAnoAnterior = parseInt(inicio.slice(0, 4), 10) < anoSel;
+                const mesNum = veioDoAnoAnterior ? 1 : parseInt(inicio.split('-')[1], 10);
                 if (!porMes[mesNum]) porMes[mesNum] = [];
-                porMes[mesNum].push(item);
+                porMes[mesNum].push({ ...item, veioDoAnoAnterior });
             });
 
             // Botões de filtro por mês — escopados a este container, não interferem
@@ -6770,7 +6913,8 @@
                     const btn = document.createElement('button');
                     btn.className = 'month-filter-btn' + (id === filtroListaMes ? ' active' : '');
                     btn.setAttribute('data-month', id);
-                    btn.textContent = MONTH_NAMES_PT[i];
+                    const qtd = (porMes[i + 1] || []).length;
+                    btn.textContent = MONTH_NAMES_PT[i] + (qtd ? ` (${qtd})` : '');
                     btn.onclick = () => filterListaSubstituicoesByMonth(id);
                     lsFilterDiv.appendChild(btn);
                 });
@@ -6781,7 +6925,7 @@
                 const mesNum = mi + 1;
                 const itensDoMes = porMes[mesNum] || [];
                 html += `<div class="month-section" id="ls-month-${id}"${id === filtroListaMes ? '' : ' style="display:none"'}>`;
-                html += `<h3 style="margin:28px 0 12px;color:var(--primary-color);border-bottom:2px solid var(--primary-color);padding-bottom:6px">${MONTH_NAMES_PT[mi]} 2026</h3>`;
+                html += `<h3 style="margin:28px 0 12px;color:var(--primary-color);border-bottom:2px solid var(--primary-color);padding-bottom:6px">${MONTH_NAMES_PT[mi]} ${anoSel}</h3>`;
 
                 if (itensDoMes.length === 0) {
                     html += `<p style="text-align:center;padding:20px;color:var(--text-secondary)">Nenhuma substituição registrada em ${MONTH_NAMES_PT[mi]}.</p>`;
@@ -6795,13 +6939,14 @@
                     <th style="width:80px">Ações</th>
                 </tr></thead><tbody>`;
 
-                itensDoMes.forEach(({ origem, reg }, regIdx) => {
+                itensDoMes.forEach(({ origem, reg, veioDoAnoAnterior }, regIdx) => {
                     const { defNome, tipoLabel, processo, firestoreId, jsonEventoId, linhas } =
                         _linhasSubstituicaoAfastamento(origem, reg);
 
                     const span = linhas.length;
                     const tipoClass = tipoLabel === 'Férias' ? 'tipo-ferias' : tipoLabel === 'Folga' ? 'tipo-folga' : 'tipo-licenca';
-                    const afDatas = reg.data_inicio ? `<br><span style="font-size:0.8em;color:#6b7280;font-weight:normal;white-space:nowrap">${formatarData(reg.data_inicio)} – ${formatarData(reg.data_fim)}</span>` : '';
+                    const afDatas = (reg.data_inicio ? `<br><span style="font-size:0.8em;color:#6b7280;font-weight:normal;white-space:nowrap">${formatarData(reg.data_inicio)} – ${formatarData(reg.data_fim)}</span>` : '')
+                        + (veioDoAnoAnterior ? `<br><span class="resumo-continua">continua de ${reg.data_inicio.slice(0, 4)}</span>` : '');
 
                     let btnVer = '';
                     if (firestoreId) btnVer = `<button class="btn-visualizar-af" title="Visualizar detalhes" onclick="abrirVisualizacaoAfastamento('firestore','${firestoreId}')">🔍</button>`;
@@ -6871,15 +7016,18 @@
         }
 
         function changeMonth(direction) {
-            currentMonth += direction;
-            if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            const anos = _desigAnosDisponiveis();
+            let m = currentMonth + direction, y = currentYear;
+            if (m < 0)  { m = 11; y--; }
+            if (m > 11) { m = 0;  y++; }
+            if (!anos.includes(y)) return; // não sai dos anos oferecidos na barra
+            currentMonth = m;
+            if (y !== desigAno) { setDesigAno(y, true); return; } // virada do ano: troca a seção toda
             renderCalendar();
         }
 
         function switchYear(year) {
-            currentYear = year;
-            renderCalendar();
+            setDesigAno(year);
         }
 
         function renderCalendar() {
@@ -7011,19 +7159,21 @@
         function validateAlternation() {
             const tables = document.querySelectorAll('#designacoes-periodo table');
             
-            // GRUPOS FIXOS DE ALTERNÂNCIA
-            // Grupo A: 1ª DP (Família), 3ª DP (Cível), 6ª DP (Criminal), 12ª DP (Silves)
-            // Grupo B: 2ª DP (Família), 4ª DP (Cível), 5ª DP (Criminal), 11ª DP (Silves)
+            // GRUPOS DE ALTERNÂNCIA (ver GRUPOS_A_PARTIR)
+            // 2026:  A = 1ª, 3ª, 6ª, 12ª · B = 2ª, 4ª, 5ª, 11ª
+            // 2027+: A = 1ª, 3ª, 5ª, 12ª · B = 2ª, 4ª, 6ª, 11ª
+            const crimA = desigAno >= 2027 ? '5ª DP' : '6ª DP';
+            const crimB = desigAno >= 2027 ? '6ª DP' : '5ª DP';
             const groupA = [
                 { dp: '1ª DP', class: 'itacoatiara' },
                 { dp: '3ª DP', class: 'itacoatiara' },
-                { dp: '6ª DP', class: 'itacoatiara' },
+                { dp: crimA, class: 'itacoatiara' },
                 { dp: '12ª DP', class: 'silves' }
             ];
             const groupB = [
                 { dp: '2ª DP', class: 'itacoatiara' },
                 { dp: '4ª DP', class: 'itacoatiara' },
-                { dp: '5ª DP', class: 'itacoatiara' },
+                { dp: crimB, class: 'itacoatiara' },
                 { dp: '11ª DP', class: 'silves' }
             ];
             
@@ -7106,8 +7256,9 @@
                 tablesWithDates.push({ table, date, index, title: dateStr });
             });
             
-            // Ordenar por data
-            tablesWithDates.sort((a, b) => a.date - b.date);
+            // Ordem do DOM: renderDesignacoes() já gera as tabelas em ordem cronológica.
+            // (Ordenar pela data lida do título falhava — "Março" com acento não casa com \w.)
+            tablesWithDates.sort((a, b) => a.index - b.index);
             
             let previousGroup = null; // 'A' ou 'B'
             const errors = [];
@@ -7136,15 +7287,12 @@
                     const hasSilves = firstCell.classList.contains('silves');
                     const hasClass = hasItacoatiara || hasSilves;
                     
-                    // Identificar qual DP é
-                    if (dpName.includes('1ª DP')) highlightedDps['1ª DP'] = hasClass;
-                    else if (dpName.includes('2ª DP')) highlightedDps['2ª DP'] = hasClass;
-                    else if (dpName.includes('3ª DP')) highlightedDps['3ª DP'] = hasClass;
-                    else if (dpName.includes('4ª DP')) highlightedDps['4ª DP'] = hasClass;
-                    else if (dpName.includes('5ª DP')) highlightedDps['5ª DP'] = hasClass;
-                    else if (dpName.includes('6ª DP')) highlightedDps['6ª DP'] = hasClass;
-                    else if (dpName.includes('11ª DP')) highlightedDps['11ª DP'] = hasClass;
-                    else if (dpName.includes('12ª DP')) highlightedDps['12ª DP'] = hasClass;
+                    // Identificar qual DP é — pelo prefixo exato ("11ª DP" contém "1ª DP",
+                    // então `includes` confundia a 11ª/12ª com a 1ª/2ª)
+                    const dpPref = (dpName.match(/^(\d+ª DP)/) || [])[1];
+                    if (['1ª DP','2ª DP','3ª DP','4ª DP','5ª DP','6ª DP','11ª DP','12ª DP'].includes(dpPref)) {
+                        highlightedDps[dpPref] = hasClass;
+                    }
                 });
                 
                 // Verificar se todas do Grupo A estão destacadas
@@ -7201,7 +7349,7 @@
         }
 
         function validateWeekendHighlights() {
-            const year = 2026;
+            const year = desigAno; // tabelas de Designações diárias são do ano escolhido na barra
             
             // Encontrar todas as tabelas de designações semanais
             const tables = document.querySelectorAll('#designacoes-periodo table');
@@ -7288,7 +7436,18 @@
             
             tables.forEach(table => {
                 const bodyRows = table.querySelectorAll('tbody tr');
-                
+                // Só tira destaque de coluna que é de fato sábado/domingo (pelo DD/MM do
+                // cabeçalho, no ano da barra) — semana parcial, como 27–31/12/2027 (seg–sex),
+                // não tem fim de semana nas duas últimas colunas.
+                const ths = Array.from(table.querySelectorAll('thead th'));
+                const ehFimDeSemana = (pos) => {
+                    const th = ths[pos];
+                    const m = th && th.textContent.match(/(\d{2})\/(\d{2})/);
+                    if (!m) return true; // sem data: comportamento antigo
+                    const dow = new Date(desigAno, parseInt(m[2], 10) - 1, parseInt(m[1], 10)).getDay();
+                    return dow === 0 || dow === 6;
+                };
+
                 bodyRows.forEach(row => {
                     // Verificar se a primeira célula (DP) tem classe de destaque
                     const firstCell = row.querySelector('td:first-child');
@@ -7308,10 +7467,10 @@
                             const secondLastCell = cells[totalCells - 2]; // Penúltima célula
                             const lastCell = cells[totalCells - 1]; // Última célula
                             
-                            if (secondLastCell) {
+                            if (secondLastCell && ehFimDeSemana(totalCells - 2)) {
                                 secondLastCell.classList.remove('itacoatiara', 'silves');
                             }
-                            if (lastCell) {
+                            if (lastCell && ehFimDeSemana(totalCells - 1)) {
                                 lastCell.classList.remove('itacoatiara', 'silves');
                             }
                         }
@@ -7349,9 +7508,30 @@
             { label:'12ª DP (Silves)',      group:'A', highlight:'silves',       keys:['elton'],                   names:['Elton'] },
         ];
 
-        // Jan 5, 2026 (1ª segunda-feira) = Grupo A (índice 0 = par)
+        // Composição dos grupos A/B por período. `group` em DPS_CONFIG é a de 2026;
+        // a partir de 01/01/2027 a 5ª e a 6ª DP trocam de grupo:
+        //   2026:  A = 1ª, 3ª, 6ª (+12ª Silves) · B = 2ª, 4ª, 5ª (+11ª Silves)
+        //   2027+: A = 1ª, 3ª, 5ª (+12ª Silves) · B = 2ª, 4ª, 6ª (+11ª Silves)
+        // Silves (11ª/12ª) não mudou — a usuária só redefiniu as DPs de Itacoatiara.
+        const GRUPOS_A_PARTIR = [
+            { inicio: '2027-01-01', grupos: { '5ª DP': 'A', '6ª DP': 'B' } }
+        ];
+        // Grupo da DP numa data (Date). Use sempre esta função, não `dp.group` direto.
+        function _grupoDaDP(dp, data) {
+            const iso = _isoLocal(data);
+            const prefixo = (dp.label.match(/^(\d+ª DP)/) || [])[1];
+            let grupo = dp.group;
+            GRUPOS_A_PARTIR.forEach(r => {
+                if (iso >= r.inicio && prefixo && r.grupos[prefixo]) grupo = r.grupos[prefixo];
+            });
+            return grupo;
+        }
+
+        // Grupo da semana pela segunda-feira. 2026: 05/01/2026 = Grupo A.
+        // 2027 em diante: a semana de 04/01/2027 (atendimento de 07 a 10/01, após o
+        // recesso) = Grupo A; 11–17/01/2027 = Grupo B; e assim alternando.
         function getWeekGroup(mondayDate) {
-            const ref = new Date(2026, 0, 5);
+            const ref = mondayDate >= new Date(2027, 0, 4) ? new Date(2027, 0, 4) : new Date(2026, 0, 5);
             const idx = Math.round((mondayDate - ref) / (7 * 864e5));
             return idx % 2 === 0 ? 'A' : 'B';
         }
@@ -7454,7 +7634,7 @@
             html += '</tr></thead><tbody>';
 
             DPS_CONFIG.forEach(dp => {
-                const active   = dp.group === weekGroup;
+                const active   = _grupoDaDP(dp, startDate) === weekGroup;
                 const rowClass = (active && dp.highlight) ? dp.highlight : '';
                 html += `<tr><td${rowClass ? ` class="${rowClass}"` : ''}>${dp.label}</td>`;
                 days.forEach(d => {
@@ -7484,24 +7664,38 @@
             return html + '</tbody></table>';
         }
 
+        // Semanas (segunda a domingo) de um ano, cortadas em 31/12. Os primeiros dias de
+        // janeiro que caem no recesso forense ficam de fora: a 1ª semana começa no dia
+        // seguinte ao fim do recesso (07/01/2026, 07/01/2027). Grupo A/B pela segunda-feira
+        // da semana — a alternância segue contínua de 2026 em diante (getWeekGroup).
+        function _semanasDoAno(ano) {
+            const weeks = [];
+            const ultimo = new Date(ano, 11, 31);
+            const inicio = new Date(ano, 0, 1);
+            while (inicio <= ultimo && _recessoDoDia(inicio)) inicio.setDate(inicio.getDate() + 1);
+            let start = new Date(inicio);
+            while (start <= ultimo) {
+                const mon = new Date(start); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+                const sun = new Date(mon); sun.setDate(sun.getDate() + 6);
+                const end = sun > ultimo ? new Date(ultimo) : sun;
+                weeks.push({ start: new Date(start), end, group: getWeekGroup(mon) });
+                start = new Date(sun); start.setDate(start.getDate() + 1);
+            }
+            return weeks;
+        }
+
         function renderDesignacoes() {
             const filterDiv  = document.getElementById('month-filter-container');
             const contentDiv = document.getElementById('designacoes-content');
             if (!filterDiv || !contentDiv) return;
 
-            // Semanas de 2026 (segunda a domingo)
-            const weeks = [];
-            const mon   = new Date(2026, 0, 5);
-            while (mon.getFullYear() === 2026) {
-                const sun = new Date(mon); sun.setDate(sun.getDate() + 6);
-                const end = sun.getFullYear() === 2026 ? sun : new Date(2026, 11, 31);
-                weeks.push({ start: new Date(mon), end, group: getWeekGroup(new Date(mon)) });
-                mon.setDate(mon.getDate() + 7);
-            }
-            // Recesso forense até 06/01: a primeira semana começa em 07/01
-            if (weeks.length > 0) weeks[0].start = new Date(2026, 0, 7);
+            const ano = desigAno;
+            const tituloDiarias = document.getElementById('desig-diarias-titulo');
+            if (tituloDiarias) tituloDiarias.textContent = `📅 Designações Diárias ${ano}`;
+            const weeks   = _semanasDoAno(ano);
+            const mesPadrao = _desigMesPadrao(ano);
 
-            // Agrupa pelo mês da segunda-feira
+            // Agrupa pelo mês do primeiro dia da semana
             const byMonth = {};
             weeks.forEach(w => {
                 const m = w.start.getMonth();
@@ -7513,7 +7707,7 @@
             filterDiv.innerHTML = '';
             MONTH_IDS_PT.forEach((id, i) => {
                 const btn = document.createElement('button');
-                btn.className = 'month-filter-btn' + (i === new Date().getMonth() ? ' active' : '');
+                btn.className = 'month-filter-btn' + (i === mesPadrao ? ' active' : '');
                 btn.setAttribute('data-month', id);
                 btn.textContent = MONTH_NAMES_PT[i];
                 btn.onclick = () => filterByMonth(id);
@@ -7526,12 +7720,19 @@
                 const section = document.createElement('div');
                 section.id        = 'month-' + id;
                 section.className = 'month-section';
-                if (mi !== 0) section.style.display = 'none';
+                if (mi !== mesPadrao) section.style.display = 'none';
 
                 const h3 = document.createElement('h3');
                 h3.style.cssText = 'margin-top:30px;margin-bottom:15px;color:var(--primary-color);';
-                h3.textContent   = `Designações - ${MONTH_NAMES_PT[mi]} 2026`;
+                h3.textContent   = `Designações - ${MONTH_NAMES_PT[mi]} ${ano}`;
                 section.appendChild(h3);
+
+                if (!(byMonth[mi] || []).length) {
+                    const vazio = document.createElement('p');
+                    vazio.style.cssText = 'text-align:center;padding:20px;color:var(--text-secondary);';
+                    vazio.textContent = `⚖️ ${MONTH_NAMES_PT[mi]} de ${ano} está todo no recesso forense.`;
+                    section.appendChild(vazio);
+                }
 
                 (byMonth[mi] || []).forEach((week, wi) => {
                     const h4 = document.createElement('h4');
@@ -7630,15 +7831,15 @@
 
         // Par (DP-ativo, DP-outro) para uma semana, conforme o mesmo grupo A/B
         // que já destaca "quem faz atendimento" em Designações Semanais.
-        function _escalaParDaSemana(dpPrincipal, dpPar, weekGroup) {
-            return dpPrincipal.group === weekGroup ? [dpPrincipal, dpPar] : [dpPar, dpPrincipal];
+        function _escalaParDaSemana(dpPrincipal, dpPar, weekGroup, data) {
+            return _grupoDaDP(dpPrincipal, data) === weekGroup ? [dpPrincipal, dpPar] : [dpPar, dpPrincipal];
         }
 
         function gerarEscalaSemanaData(week) {
-            const [famAtivo, famOutro]           = _escalaParDaSemana(DPS_CONFIG[0], DPS_CONFIG[1], week.group);
-            const [civelAtivo]                   = _escalaParDaSemana(DPS_CONFIG[2], DPS_CONFIG[3], week.group);
-            const [crimAtivo, crimOutro]         = _escalaParDaSemana(DPS_CONFIG[4], DPS_CONFIG[5], week.group);
-            const [silvesAtivo]                  = _escalaParDaSemana(DPS_CONFIG[10], DPS_CONFIG[11], week.group);
+            const [famAtivo, famOutro]           = _escalaParDaSemana(DPS_CONFIG[0], DPS_CONFIG[1], week.group, week.start);
+            const [civelAtivo]                   = _escalaParDaSemana(DPS_CONFIG[2], DPS_CONFIG[3], week.group, week.start);
+            const [crimAtivo, crimOutro]         = _escalaParDaSemana(DPS_CONFIG[4], DPS_CONFIG[5], week.group, week.start);
+            const [silvesAtivo]                  = _escalaParDaSemana(DPS_CONFIG[10], DPS_CONFIG[11], week.group, week.start);
 
             return {
                 atendimentoFamilia:  { dp: famAtivo,   segmentos: segmentarResponsavelSemana(famAtivo, week.start) },
@@ -7995,6 +8196,8 @@
             if (typeof _adoteModoEdicao !== 'undefined' && _adoteModoEdicao) _adoteSairModoEdicao();
             document.getElementById('landing').style.display = 'block';
             document.querySelector('.tabs').style.display = 'none';
+            const _anoBarLand = document.getElementById('desig-ano-bar');
+            if (_anoBarLand) _anoBarLand.style.display = 'none';
             document.querySelectorAll('.tab-content').forEach(t => { t.style.display = 'none'; });
             document.getElementById('inicio-btn').style.display = 'none';
             // Restaurar visibilidade do botão Diário Oficial para próxima navegação
@@ -8005,6 +8208,10 @@
         function showSection(tabName) {
             document.getElementById('landing').style.display = 'none';
             document.getElementById('inicio-btn').style.display = 'flex';
+
+            // Barra de ano só aparece em "Designações, Férias e Folgas" (reativada no else abaixo)
+            const _anoBarSec = document.getElementById('desig-ano-bar');
+            if (_anoBarSec) _anoBarSec.style.display = 'none';
 
             // Limpar estado de todas as abas
             document.querySelectorAll('.tab-content').forEach(t => {
@@ -8078,9 +8285,12 @@
                     }
                 });
 
+                const anoBar = document.getElementById('desig-ano-bar');
+                if (anoBar) { anoBar.style.display = 'flex'; _renderDesigAnoBar(); }
+
                 if (tabName === 'calendario') renderCalendar();
                 if (tabName === 'designacoes-periodo') {
-                    filterByMonth(MONTH_IDS_PT[new Date().getMonth()]);
+                    filterByMonth(MONTH_IDS_PT[_desigMesPadrao(desigAno)]);
                     setTimeout(removeWeekendHighlightsFromRows, 200);
                 }
             }
@@ -11498,20 +11708,54 @@
             document.getElementById('defensores-content').innerHTML = html;
 
             const isAdmin = isAdminDefensores;
-            let tableHtml = `<h2>📍 Designações Atuais (2026)</h2>`
+            // Designações por área no ano escolhido na barra de ano: cada DP lista quem foi/é
+            // titular dentro do ano, com o período. No ano corrente marca quem está "atual".
+            const anoSel   = desigAno;
+            const anoIni   = `${anoSel}-01-01`, anoFim = `${anoSel}-12-31`;
+            const todayIso = _isoLocal(today);
+            const ehAnoAtual = anoSel === today.getFullYear();
+            const fmtDM = iso => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
+            const diaAntes = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - 1); return _isoLocal(d); };
+            function periodosNoAno(dpKey) {
+                const hist = [...(defensorias[dpKey].historico_titulares || [])]
+                    .sort((a, b) => (a.inicio || '').localeCompare(b.inicio || ''));
+                const out = [];
+                hist.forEach((h, i) => {
+                    if (!h.inicio) return;
+                    // Quando o próximo começa no mesmo dia em que este termina, este vai até a véspera
+                    const prox = hist[i + 1];
+                    let fim = h.fim || null;
+                    if (fim && prox && prox.inicio && prox.inicio <= fim) fim = diaAntes(prox.inicio);
+                    if (fim && fim < h.inicio) return;
+                    if (h.inicio > anoFim || (fim && fim < anoIni)) return;
+                    out.push({ defensor: h.defensor, inicio: h.inicio, fim });
+                });
+                return out;
+            }
+            let tableHtml = `<h2>📍 Designações por Área — ${anoSel}</h2>`
+                          + `<p style="margin:-6px 0 12px;color:var(--text-secondary);font-size:0.9em;">${ehAnoAtual ? 'Quem atua em cada Defensoria ao longo do ano; a designação vigente hoje está marcada como <strong>atual</strong>.' : (anoSel > today.getFullYear() ? `Previsão para ${anoSel} com base nas designações cadastradas até hoje.` : `Histórico de quem atuou em cada Defensoria em ${anoSel}.`)}</p>`
                           + `<div style="overflow-x:auto"><table style="min-width:600px"><thead><tr><th style="width:28%">Órgão de Atuação</th><th style="min-width:260px">Defensor Público</th><th style="width:28%">Área de Atuação</th>${isAdmin ? '<th style="width:44px;display:none" class="col-editar-dp"></th>' : ''}</tr></thead><tbody>`;
             Object.keys(defensorias).sort(_dpCmp).forEach(dpKey => {
                 const dp  = defensorias[dpKey];
-                const tit = getCurrentTitular(dpKey);
-                const titNome = tit ? esc(defensores[tit]?.nome || tit) : '<em>(Vaga)</em>';
-                const fut = getFutureTitular(dpKey);
-                const futNomeRaw = fut ? (defensores[fut.defensor]?.nome || fut.defensor) : null;
-                const titAtualRaw = tit ? (defensores[tit]?.nome || tit) : null;
-                const futNote = (futNomeRaw && futNomeRaw !== titAtualRaw)
-                    ? `<br><span style="color:var(--text-secondary);font-size:0.8em;font-style:italic;">A partir de ${fmtDate(fut.inicio)}: ${esc(futNomeRaw)}</span>`
-                    : '';
+                const pers = periodosNoAno(dpKey);
+                let cel;
+                if (!pers.length) {
+                    cel = '<em>(Vaga)</em>';
+                } else {
+                    const anoTodo = pers.length === 1 && pers[0].inicio <= anoIni && (!pers[0].fim || pers[0].fim >= anoFim);
+                    cel = pers.map(p => {
+                        const nome = p.defensor ? esc(defensores[p.defensor]?.nome || p.defensor) : '<em>(Vaga)</em>';
+                        const vigente = ehAnoAtual && p.inicio <= todayIso && (!p.fim || p.fim >= todayIso);
+                        const passado = ehAnoAtual && p.fim && p.fim < todayIso;
+                        const deTxt  = p.inicio > anoIni ? fmtDM(p.inicio) : null;
+                        const ateTxt = p.fim && p.fim < anoFim ? fmtDM(p.fim) : null;
+                        const per = anoTodo ? '' : (deTxt && ateTxt ? `${deTxt} a ${ateTxt}` : deTxt ? `a partir de ${deTxt}` : ateTxt ? `até ${ateTxt}` : 'ano todo');
+                        const cls = vigente ? ' atual' : passado ? ' passado' : '';
+                        return `<span class="area-periodo${cls}"><strong>${nome}</strong>${per ? `<br><small>${per}</small>` : ''}</span>`;
+                    }).join('');
+                }
                 const btnEdit = isAdmin ? `<td class="cel-editar-dp" style="display:none"><button class="btn-editar" style="padding:4px 8px;font-size:0.8em;" onclick="abrirModalTitulares('${dpKey}')">✏️</button></td>` : '';
-                tableHtml += `<tr><td>${esc(dp.nome)}</td><td style="white-space:nowrap">${titNome}${futNote}</td><td>${esc(dp.area)}</td>${btnEdit}</tr>`;
+                tableHtml += `<tr><td>${esc(dp.nome)}</td><td style="white-space:nowrap">${cel}</td><td>${esc(dp.area)}</td>${btnEdit}</tr>`;
             });
             tableHtml += '</tbody></table></div>';
             document.getElementById('defensorias-table-content').innerHTML = tableHtml;

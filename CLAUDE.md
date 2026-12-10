@@ -6,7 +6,7 @@ Site HTML responsivo (`index.html`) para gerenciar designações semanais e aus�
 
 - **5 defensores ativos:** Ênio · Thays · Eliaquim · Emilly · Miguel (Ícaro saiu em 01/06/2026 — 3ª DP coberta cumulativamente pelo Eliaquim)
 - **12 Defensorias Públicas:** DPs 1, 2, 4, 5, 6 com titular; 3ª DP vaga (cumulativa); DPs 7–12 vagas desde 02/05/2026
-- **Regra central:** alternância semanal obrigatória entre Grupo A (1ª, 3ª, 6ª DP) e Grupo B (2ª, 4ª, 5ª DP)
+- **Regra central:** alternância semanal obrigatória entre Grupo A e Grupo B — **2026:** A = 1ª, 3ª, 6ª DP · B = 2ª, 4ª, 5ª DP; **2027 em diante:** A = 1ª, 3ª, 5ª DP · B = 2ª, 4ª, 6ª DP (07–10/01/2027 = A). Ver `docs/defensorias/grupos-alternancia.md`
 - **Firebase:** Auth + Firestore (`polo-medio-as`). Login obrigatório; admins veem botões de edição.
 
 ---
@@ -62,6 +62,25 @@ docs/
 ```
 
 ---
+
+## Estado atual (sessão 66 — 10/12/2026)
+
+**Implementado nesta sessão (Designações, Férias e Folgas → 2027):** barra "📆 Ano" abaixo das
+abas (2026 | 2027, `desigAno`/`setDesigAno()`) que vale para todas as abas da seção. Defensorias
+virou "Designações por Área — {ano}" (titulares de cada DP no ano, com período e selo "atual");
+Lista de Substituições e Resumo de Afastamentos filtram pelo ano (afastamento que atravessa a
+virada aparece nos dois; Resumo soma dias por tipo); Designações diárias geram as semanas do ano
+(`_semanasDoAno()`); Calendário usa a mesma barra. Testado no navegador local com afastamentos
+simulados (28/12/2026–15/01/2027 e mar/2027), desktop e 375px. Ver `docs/site/estrutura-html.md`.
+**Grupos A/B a partir de 2027** (pedido da usuária): A = 1ª, 3ª, 5ª DP e B = 2ª, 4ª, 6ª DP
+(5ª e 6ª trocaram); 07–10/01/2027 = A, 11–17/01 = B, alternando. 2026 inalterado. `GRUPOS_A_PARTIR`
+/ `_grupoDaDP()`; `getWeekGroup()` ancorado em 04/01/2027. Silves (11ª/12ª) mantida como em 2026.
+Bugfixes junto: `validateWeekendHighlights()` usava ano fixo 2026; `removeWeekendHighlightsFromRows()`
+tirava o destaque das 2 últimas colunas mesmo em semana parcial sem fim de semana (27–31/12);
+`validateAlternation()` confundia 11ª/12ª com 1ª/2ª e ordenava mal as semanas — acusava erro em
+todas (só no console). Conferido no navegador: 0 erros em 2026 e 2027.
+**Pendente:** Escala Semanal (e outras seções) ainda fixas em 2026. O card "Regra de Alternância"
+fala em pares (1ª×2ª, 3ª×4ª, 5ª×6ª), que continuam valendo em 2027 — só mudou quem começa junto.
 
 ## Estado atual (sessão 65 — 10/12/2026)
 
