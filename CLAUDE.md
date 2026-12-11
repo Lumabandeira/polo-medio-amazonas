@@ -65,6 +65,12 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Férias Equipe → 2027:** já funcionava para qualquer ano; corrigido só o título e os botões de
+ano, que eram fixos no HTML ("2026"/2026 ativo) e não acompanhavam o ano aberto — em 01/01/2027 o
+calendário abriria em 2027 com título de 2026. Agora `_equipeSincronizarAno()` (chamada em
+`renderEquipeCalendar()`) gera os botões de `_desigAnosDisponiveis()` (mantém `id`
+`btn-equipe-ano-{ano}`, cor amarela do 2027) e o título. Testado no navegador.
+
 **Implementado nesta sessão (Plantão → 2027):** barra "📆 Ano" (`plantaoAno`/`setPlantaoAno()`):
 a tela mostra só os períodos do ano (o que atravessa a virada aparece nos dois). Link geral da
 portaria **por ano** em `secoes/plantao_info` (2026 nos campos de topo; demais anos em

@@ -195,6 +195,14 @@ modal "Novo Afastamento" da aba Calendário (`abrirFormAfastamento`), selecionan
 - Resultado: trabalho em trânsito só aparece no Calendário — não altera Designações semanais, Lista de
   Substituições nem Resumo de Afastamentos.
 
+## Férias Equipe (`#equipe`)
+
+Calendário anual (12 meses) de `afastamentos_equipe`, com botões de ano gerados por
+`_equipeSincronizarAno()` a partir de `_desigAnosDisponiveis()` (2026 até o ano seguinte ao atual;
+`id` `btn-equipe-ano-{ano}` — o de 2027 tem cor amarela própria no CSS). Abre no ano atual
+(`equipeCurrentYear`); título "Férias e Afastamentos da Equipe {ano}" sempre acompanha o ano
+exibido (antes era fixo "2026" no HTML). Afastamento que atravessa a virada aparece nos dois anos.
+
 ## Plantão (`#plantao`)
 
 Lista dinâmica (não mais tabela de tamanho fixo) na coleção `plantao_admin/{id}`

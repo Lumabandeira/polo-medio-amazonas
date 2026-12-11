@@ -3987,10 +3987,7 @@
         <div id="equipe" class="tab-content">
             <div class="card">
                 <h2 id="equipe-titulo">👥 Férias e Afastamentos da Equipe 2026</h2>
-                <div id="equipe-year-selector">
-                    <button id="btn-equipe-ano-2026" class="equipe-year-btn active" onclick="switchEquipeYear(2026)">2026</button>
-                    <button id="btn-equipe-ano-2027" class="equipe-year-btn" onclick="switchEquipeYear(2027)">2027</button>
-                </div>
+                <div id="equipe-year-selector"></div>
                 <div id="equipe-calendar-container"></div>
                 <div style="margin-top:12px;display:flex;justify-content:flex-end;">
                     <button class="btn-salvar admin-only" onclick="abrirFormEquipe(null,equipeCurrentYear,new Date().getMonth()+1,null)">➕ Novo Afastamento</button>
@@ -8772,7 +8769,11 @@
         // Férias Equipe
         // =====================================================================
 
-        let equipeCurrentYear  = new Date().getFullYear();
+        // Ano exibido: o atual, limitado aos anos oferecidos (de 2026 ao ano seguinte ao atual)
+        let equipeCurrentYear  = (() => {
+            const anos = _desigAnosDisponiveis();
+            return Math.min(Math.max(new Date().getFullYear(), anos[0]), anos[anos.length - 1]);
+        })();
         let equipeCurrentMonth = new Date().getMonth(); // 0-based
         let equipeAfastamentos = {}; // [ano][mes][dia] → [{id, nome, tipo, tipo_custom}]
         let equipeMap          = {}; // id → registro completo
@@ -8864,12 +8865,19 @@
 
         function switchEquipeYear(year) {
             equipeCurrentYear = year;
-            document.querySelectorAll('.equipe-year-btn').forEach(b => {
-                b.classList.toggle('active', parseInt(b.textContent) === year);
-            });
-            const titulo = document.getElementById('equipe-titulo');
-            if (titulo) titulo.textContent = `👥 Férias e Afastamentos da Equipe ${year}`;
             renderEquipeCalendar();
+        }
+
+        // Título e botões de ano sempre no ano exibido. Antes ficavam fixos no HTML
+        // (título "2026", botões 2026/2027) e só mudavam ao clicar — em 01/01/2027 o
+        // calendário abriria em 2027 com título e botão destacados de 2026.
+        function _equipeSincronizarAno() {
+            const sel = document.getElementById('equipe-year-selector');
+            if (sel) sel.innerHTML = _desigAnosDisponiveis().map(a =>
+                `<button id="btn-equipe-ano-${a}" class="equipe-year-btn${a === equipeCurrentYear ? ' active' : ''}" onclick="switchEquipeYear(${a})">${a}</button>`
+            ).join('');
+            const titulo = document.getElementById('equipe-titulo');
+            if (titulo) titulo.textContent = `👥 Férias e Afastamentos da Equipe ${equipeCurrentYear}`;
         }
 
         function _renderEquipeMes(year, month) {
@@ -8936,6 +8944,7 @@
         function renderEquipeCalendar() {
             _aplicarModoEdicao();
 
+            _equipeSincronizarAno();
             const container = document.getElementById('equipe-calendar-container');
             if (!container) return;
             container.innerHTML = '';
