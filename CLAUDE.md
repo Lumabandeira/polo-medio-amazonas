@@ -6,7 +6,7 @@ Site HTML responsivo (`index.html`) para gerenciar designações semanais e aus�
 
 - **5 defensores ativos:** Ênio · Thays · Eliaquim · Emilly · Miguel (Ícaro saiu em 01/06/2026 — 3ª DP coberta cumulativamente pelo Eliaquim)
 - **12 Defensorias Públicas:** DPs 1, 2, 4, 5, 6 com titular; 3ª DP vaga (cumulativa); DPs 7–12 vagas desde 02/05/2026
-- **Regra central:** alternância semanal obrigatória entre Grupo A e Grupo B — **2026:** A = 1ª, 3ª, 6ª DP · B = 2ª, 4ª, 5ª DP; **2027 em diante:** A = 1ª, 3ª, 5ª DP · B = 2ª, 4ª, 6ª DP (07–10/01/2027 = A). Ver `docs/defensorias/grupos-alternancia.md`
+- **Regra central:** alternância semanal obrigatória entre Grupo A e Grupo B — **2026:** A = 1ª, 3ª, 6ª DP · B = 2ª, 4ª, 5ª DP; **2027 em diante:** A = 1ª, 3ª, 5ª, 11ª DP (ímpares) · B = 2ª, 4ª, 6ª, 12ª DP (pares) (07–10/01/2027 = A). Ver `docs/defensorias/grupos-alternancia.md`
 - **Firebase:** Auth + Firestore (`polo-medio-as`). Login obrigatório; admins veem botões de edição.
 
 ---
@@ -75,9 +75,10 @@ simulados (28/12/2026–15/01/2027 e mar/2027), desktop e 375px. Ver `docs/site/
 **Coordenação → cobertura livre:** só para a Coordenação do Polo, o período do substituto pode
 começar antes ou terminar depois do afastamento (caso real: Portaria 620/2026, Ênio 17–30/08 com a
 Emilly afastada até 28/08). Nas DPs a regra continua. Testado com Firestore simulado.
-**Grupos A/B a partir de 2027** (pedido da usuária): A = 1ª, 3ª, 5ª DP e B = 2ª, 4ª, 6ª DP
-(5ª e 6ª trocaram); 07–10/01/2027 = A, 11–17/01 = B, alternando. 2026 inalterado. `GRUPOS_A_PARTIR`
-/ `_grupoDaDP()`; `getWeekGroup()` ancorado em 04/01/2027. Silves (11ª/12ª) mantida como em 2026.
+**Grupos A/B a partir de 2027** (pedido da usuária): A = 1ª, 3ª, 5ª, 11ª DP (ímpares) e
+B = 2ª, 4ª, 6ª, 12ª DP (pares) — trocaram 5ª×6ª e, em 11/12/2026, 11ª×12ª; 07–10/01/2027 = A,
+11–17/01 = B, alternando. 2026 inalterado. `GRUPOS_A_PARTIR` / `_grupoDaDP()`; `getWeekGroup()`
+ancorado em 04/01/2027.
 Bugfixes junto: `validateWeekendHighlights()` usava ano fixo 2026; `removeWeekendHighlightsFromRows()`
 tirava o destaque das 2 últimas colunas mesmo em semana parcial sem fim de semana (27–31/12);
 `validateAlternation()` confundia 11ª/12ª com 1ª/2ª e ordenava mal as semanas — acusava erro em

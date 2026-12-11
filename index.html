@@ -7175,20 +7175,22 @@
             
             // GRUPOS DE ALTERNÂNCIA (ver GRUPOS_A_PARTIR)
             // 2026:  A = 1ª, 3ª, 6ª, 12ª · B = 2ª, 4ª, 5ª, 11ª
-            // 2027+: A = 1ª, 3ª, 5ª, 12ª · B = 2ª, 4ª, 6ª, 11ª
+            // 2027+: A = 1ª, 3ª, 5ª, 11ª · B = 2ª, 4ª, 6ª, 12ª
             const crimA = desigAno >= 2027 ? '5ª DP' : '6ª DP';
             const crimB = desigAno >= 2027 ? '6ª DP' : '5ª DP';
+            const silvA = desigAno >= 2027 ? '11ª DP' : '12ª DP';
+            const silvB = desigAno >= 2027 ? '12ª DP' : '11ª DP';
             const groupA = [
                 { dp: '1ª DP', class: 'itacoatiara' },
                 { dp: '3ª DP', class: 'itacoatiara' },
                 { dp: crimA, class: 'itacoatiara' },
-                { dp: '12ª DP', class: 'silves' }
+                { dp: silvA, class: 'silves' }
             ];
             const groupB = [
                 { dp: '2ª DP', class: 'itacoatiara' },
                 { dp: '4ª DP', class: 'itacoatiara' },
                 { dp: crimB, class: 'itacoatiara' },
-                { dp: '11ª DP', class: 'silves' }
+                { dp: silvB, class: 'silves' }
             ];
             
             // Extrair e ordenar tabelas por data cronológica
@@ -7525,10 +7527,9 @@
         // Composição dos grupos A/B por período. `group` em DPS_CONFIG é a de 2026;
         // a partir de 01/01/2027 a 5ª e a 6ª DP trocam de grupo:
         //   2026:  A = 1ª, 3ª, 6ª (+12ª Silves) · B = 2ª, 4ª, 5ª (+11ª Silves)
-        //   2027+: A = 1ª, 3ª, 5ª (+12ª Silves) · B = 2ª, 4ª, 6ª (+11ª Silves)
-        // Silves (11ª/12ª) não mudou — a usuária só redefiniu as DPs de Itacoatiara.
+        //   2027+: A = 1ª, 3ª, 5ª, 11ª (ímpares) · B = 2ª, 4ª, 6ª, 12ª (pares)
         const GRUPOS_A_PARTIR = [
-            { inicio: '2027-01-01', grupos: { '5ª DP': 'A', '6ª DP': 'B' } }
+            { inicio: '2027-01-01', grupos: { '5ª DP': 'A', '6ª DP': 'B', '11ª DP': 'A', '12ª DP': 'B' } }
         ];
         // Grupo da DP numa data (Date). Use sempre esta função, não `dp.group` direto.
         function _grupoDaDP(dp, data) {

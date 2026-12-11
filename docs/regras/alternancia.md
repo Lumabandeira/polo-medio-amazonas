@@ -6,7 +6,7 @@ A alternância NÃO é entre pares individuais de DPs — é entre dois **grupos
 
 Ver definição dos grupos em `docs/defensorias/grupos-alternancia.md`.
 
-> **2027 em diante:** Grupo A = 1ª, 3ª, 5ª (+12ª) e Grupo B = 2ª, 4ª, 6ª (+11ª); 07–10/01/2027 = A,
+> **2027 em diante:** Grupo A = 1ª, 3ª, 5ª, 11ª (ímpares) e Grupo B = 2ª, 4ª, 6ª, 12ª (pares); 07–10/01/2027 = A,
 > 11–17/01/2027 = B. Os exemplos abaixo são de 2026. `validateAlternation()` usa a composição do
 > ano escolhido na barra de ano e segue a ordem das tabelas na página.
 

@@ -87,7 +87,7 @@ por padrão: o mês atual no ano corrente, janeiro nos demais (`_desigMesPadrao(
   recesso de janeiro; grupo A/B pela segunda-feira (`getWeekGroup`, contínuo desde 05/01/2026).
 - A Escala Semanal **ainda** é só de 2026 (mesma grade fixa antiga).
 - **Grupos A/B por período:** destaque e pares da Escala usam `_grupoDaDP(dp, data)` (nunca
-  `dp.group` direto) — em 2027+ a 5ª DP é do Grupo A e a 6ª do B (`GRUPOS_A_PARTIR`).
+  `dp.group` direto) — em 2027+ Grupo A = ímpares (1ª, 3ª, 5ª, 11ª) e B = pares (2ª, 4ª, 6ª, 12ª) (`GRUPOS_A_PARTIR`).
 
 **Recesso forense** (mesma constante `RECESSOS_FORENSES` da Escala Semanal, `_recessoDoDia()`):
 - Designações diárias (`generateWeekTableHTML()`): o dia do recesso tem cabeçalho "⚖️ Recesso" e

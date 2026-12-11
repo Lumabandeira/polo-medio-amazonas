@@ -1,18 +1,18 @@
 # Grupos de Alternância Semanal
 
-> Atualizado em 10/12/2026 — **a partir de 2027 a 5ª e a 6ª DP trocaram de grupo** (ver abaixo).
+> Atualizado em 11/12/2026 — **a partir de 2027 os grupos são ímpares (A) e pares (B)** (ver abaixo).
 > As tabelas "Grupo A/B" seguintes são a composição de **2026** (pós Concurso de Remoção nº 1/2026).
 
-## A partir de 2027 (definido pela usuária em 10/12/2026)
+## A partir de 2027 (definido pela usuária em 10–11/12/2026)
 
 | Grupo | DPs | 1ª semana |
 |-------|-----|-----------|
-| **A** | 1ª, 3ª e **5ª** DP (+ 12ª Silves) | 07–10/01/2027 (após o recesso) |
-| **B** | 2ª, 4ª e **6ª** DP (+ 11ª Silves) | 11–17/01/2027 |
+| **A** | 1ª, 3ª, **5ª** e **11ª** DP (ímpares) | 07–10/01/2027 (após o recesso) |
+| **B** | 2ª, 4ª, **6ª** e **12ª** DP (pares) | 11–17/01/2027 |
 
 E assim alternando semana a semana até o fim do ano. 2026 continua como abaixo. No código:
 `GRUPOS_A_PARTIR` + `_grupoDaDP(dp, data)` e `getWeekGroup()` (âncora 04/01/2027 = A).
-Silves (11ª/12ª) não foi redefinida — mantida como em 2026.
+Em relação a 2026, trocaram de grupo a 5ª×6ª e a 11ª×12ª (Silves).
 
 ## Composição de 2026
 
