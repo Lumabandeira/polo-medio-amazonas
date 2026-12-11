@@ -71,7 +71,8 @@ Eventos, Diário Oficial, Prestação de Contas e Atribuições. Falta:
 1. **Adote uma Comarca** — revisar para 2027 (cabeçalho fixo "14º Ciclo… 16/03 a 15/06/2026").
 2. **Estagiários e Residentes** — revisar (datas de início/fim e prazos por mês).
 3. **Fichas do Dia** — conferir rapidamente (depende da data do dia).
-4. **`<title>` da página** fixo em "Polo Médio Amazonas - Designações e Calendário 2026".
+4. ~~**`<title>` da página** fixo em 2026~~ — feito em 11/12/2026: um `<script>` logo após o
+   `<title>` troca o ano por `new Date().getFullYear()`.
 5. **Mesmo bug de fuso (UTC)** já corrigido em Prestação de Contas e Atribuições, em mais 3 lugares
    — trocar `new Date().toISOString().split('T')[0]` por `_isoLocal(new Date())`:
    `getCurrentTitular()` dentro de `renderDefensorias()` (aba Defensorias troca o titular às 20h
