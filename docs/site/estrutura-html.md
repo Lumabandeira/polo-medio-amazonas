@@ -322,7 +322,11 @@ Cache local: `pma-plantao-fs` (docs brutos de `plantao_admin`, mesmo padrão de
 ## Escala Semanal (`#escala-semanal`)
 
 Tabela **somente leitura** com Atendimento/Audiência de Família, Cível e Criminal,
-Plantão, e as duas UDIS (São Sebastião do Uatumã e Silves) — uma linha por semana,
+Plantão, as duas UDIS (São Sebastião do Uatumã e Silves) e, **só a partir de 2027** (`ESCALA_PAVS_DESDE`,
+`_escalaTemPavs(ano)`; 2026 mantém o modelo antigo, sem essas colunas), os dois **PAVs**
+(Postos de Atendimento Virtual: Urucará = 10ª DP, Urucurituba = 9ª DP — sem alternância, mostram
+o responsável da própria DP; `pavUrucara`/`pavUrucurituba` em `gerarEscalaSemanaData()`; na semana
+toda no recesso viram uma célula mesclada de 2 colunas) — uma linha por semana,
 com filtro por mês (mesmo padrão visual de Designações Semanais, mas com filtro
 isolado: `filterEscalaByMonth()` só busca dentro de `#escala-content`, não afeta o
 filtro de `#designacoes-content`). Não existe nenhum Firestore próprio nem edição —

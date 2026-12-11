@@ -7873,6 +7873,9 @@
                 audienciaCriminal:   { dp: crimOutro,  segmentos: segmentarResponsavelSemana(crimOutro, seg) },
                 ssu:                 { dp: DPS_CONFIG[6], segmentos: segmentarResponsavelSemana(DPS_CONFIG[6], seg) },
                 silves:              { dp: silvesAtivo, segmentos: segmentarResponsavelSemana(silvesAtivo, seg) },
+                // PAVs (Postos de Atendimento Virtual): sem alternância, a própria DP
+                pavUrucara:          { dp: DPS_CONFIG[9], segmentos: segmentarResponsavelSemana(DPS_CONFIG[9], seg) },
+                pavUrucurituba:      { dp: DPS_CONFIG[8], segmentos: segmentarResponsavelSemana(DPS_CONFIG[8], seg) },
                 plantao: _escalaBuscarPlantao(seg)
             };
         }
@@ -7937,7 +7940,12 @@
             return html;
         }
 
+        // Colunas de PAVs (Urucará/Urucurituba) só entram na Escala a partir de 2027.
+        const ESCALA_PAVS_DESDE = 2027;
+        function _escalaTemPavs(ano) { return ano >= ESCALA_PAVS_DESDE; }
+
         function generateEscalaWeekRowHTML(week) {
+            const comPavs = _escalaTemPavs(week.start.getFullYear());
             // Dias úteis da semana (mesma janela de segmentarResponsavelSemana)
             const segunda = week.mon || week.start;
             const uteis = [];
@@ -7958,6 +7966,7 @@
                     <td colspan="5" class="escala-recesso-cell">⚖️ Recesso forense<br><small>${_recessoDescricao(r)}</small></td>
                     <td>${_escalaRenderPlantaoCelula(plantao, week)}</td>
                     <td colspan="2" class="escala-recesso-cell">⚖️ Recesso forense</td>
+                    ${comPavs ? '<td colspan="2" class="escala-recesso-cell">⚖️ Recesso forense</td>' : ''}
                 </tr>`;
             }
 
@@ -7974,6 +7983,8 @@
                 <td>${_escalaRenderPlantaoCelula(d.plantao, week)}</td>
                 <td>${_escalaRenderCelula(d.ssu)}</td>
                 <td>${_escalaRenderCelula(d.silves)}</td>
+                ${comPavs ? `<td>${_escalaRenderCelula(d.pavUrucara)}</td>
+                <td>${_escalaRenderCelula(d.pavUrucurituba)}</td>` : ''}
             </tr>`;
         }
 
@@ -8073,6 +8084,7 @@
                         <th rowspan="2">Semana</th>
                         <th colspan="6">Itacoatiara</th>
                         <th colspan="2">UDIS</th>
+                        ${_escalaTemPavs(ano) ? '<th colspan="2" title="Postos de Atendimento Virtual">PAVs</th>' : ''}
                     </tr>
                     <tr>
                         <th>Atendimento<br>Família</th>
@@ -8083,6 +8095,7 @@
                         <th>Plantão</th>
                         <th>São Sebastião<br>do Uatumã</th>
                         <th>Silves</th>
+                        ${_escalaTemPavs(ano) ? '<th>Urucará</th><th>Urucurituba</th>' : ''}
                     </tr>
                 </thead><tbody>`;
                 (byMonth[mi] || []).forEach(week => { html += generateEscalaWeekRowHTML(week); });

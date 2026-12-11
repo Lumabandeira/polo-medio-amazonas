@@ -69,7 +69,8 @@ docs/
 (`escalaAno`/`setEscalaAno()`), semanas de `_semanasDoAno(ano)` e títulos com o ano. As contas de
 cada semana partem da segunda-feira (`week.mon`): a 1ª semana pós-recesso mostra "Recesso forense
 até 06/01" e quem atua a partir de 07/01 (em jan/2026 esse aviso também passou a aparecer). Grupos
-de 2027 via `_grupoDaDP()`. Plantão de 2027 ainda não cadastrado → "—". Conferido no navegador
+de 2027 via `_grupoDaDP()`. Também: colunas **PAVs** (Urucará = 10ª DP, Urucurituba = 9ª DP) depois
+das UDIS, mostrando o responsável da própria DP — **só a partir de 2027** (2026 sem PAVs, a pedido). Plantão de 2027 ainda não cadastrado → "—". Conferido no navegador
 local (dez/2026 inalterado; jan/2027 com A = 1ª, 3ª, 5ª, 11ª em 07–10/01 e B em 11–17/01).
 
 ## Estado atual (sessão 66 — 10/12/2026)
