@@ -641,6 +641,7 @@
         .desig-ano-btn.active { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: #fff; }
         .desig-ano-btn .desig-ano-hoje { font-size: 0.7em; font-weight: 600; opacity: 0.85; margin-left: 4px; }
         .desig-ano-dica { color: var(--text-secondary); font-size: 0.85em; }
+        .escala-ano-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
         @media (max-width: 768px) {
             #desig-ano-bar { padding: 8px 12px; gap: 8px; }
             .desig-ano-dica { flex-basis: 100%; }
@@ -4069,6 +4070,10 @@
                         não é editável diretamente aqui. Para corrigir algo, altere a fonte correspondente
                         (Designações, afastamentos/substitutos ou Plantão).
                     </div>
+                </div>
+                <div id="escala-ano-bar" class="escala-ano-bar">
+                    <span class="desig-ano-label">📆 Ano</span>
+                    <div id="escala-ano-btns" class="desig-ano-btns"></div>
                 </div>
                 <div id="escala-filter-container" style="display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap;"></div>
                 <div id="escala-content">
@@ -7851,20 +7856,24 @@
         }
 
         function gerarEscalaSemanaData(week) {
-            const [famAtivo, famOutro]           = _escalaParDaSemana(DPS_CONFIG[0], DPS_CONFIG[1], week.group, week.start);
-            const [civelAtivo]                   = _escalaParDaSemana(DPS_CONFIG[2], DPS_CONFIG[3], week.group, week.start);
-            const [crimAtivo, crimOutro]         = _escalaParDaSemana(DPS_CONFIG[4], DPS_CONFIG[5], week.group, week.start);
-            const [silvesAtivo]                  = _escalaParDaSemana(DPS_CONFIG[10], DPS_CONFIG[11], week.group, week.start);
+            // Contas sempre a partir da segunda-feira da semana (week.mon): a 1ª semana do
+            // ano aparece como "7 a 10 de Janeiro", mas seg–qua caem no recesso e viram o
+            // segmento "Recesso forense até 06/01"; o Plantão também é casado pela segunda.
+            const seg = week.mon || week.start;
+            const [famAtivo, famOutro]           = _escalaParDaSemana(DPS_CONFIG[0], DPS_CONFIG[1], week.group, seg);
+            const [civelAtivo]                   = _escalaParDaSemana(DPS_CONFIG[2], DPS_CONFIG[3], week.group, seg);
+            const [crimAtivo, crimOutro]         = _escalaParDaSemana(DPS_CONFIG[4], DPS_CONFIG[5], week.group, seg);
+            const [silvesAtivo]                  = _escalaParDaSemana(DPS_CONFIG[10], DPS_CONFIG[11], week.group, seg);
 
             return {
-                atendimentoFamilia:  { dp: famAtivo,   segmentos: segmentarResponsavelSemana(famAtivo, week.start) },
-                audienciaFamilia:    { dp: famOutro,   segmentos: segmentarResponsavelSemana(famOutro, week.start) },
-                civel:               { dp: civelAtivo, segmentos: segmentarResponsavelSemana(civelAtivo, week.start) },
-                atendimentoCriminal: { dp: crimAtivo,  segmentos: segmentarResponsavelSemana(crimAtivo, week.start) },
-                audienciaCriminal:   { dp: crimOutro,  segmentos: segmentarResponsavelSemana(crimOutro, week.start) },
-                ssu:                 { dp: DPS_CONFIG[6], segmentos: segmentarResponsavelSemana(DPS_CONFIG[6], week.start) },
-                silves:              { dp: silvesAtivo, segmentos: segmentarResponsavelSemana(silvesAtivo, week.start) },
-                plantao: _escalaBuscarPlantao(week.start)
+                atendimentoFamilia:  { dp: famAtivo,   segmentos: segmentarResponsavelSemana(famAtivo, seg) },
+                audienciaFamilia:    { dp: famOutro,   segmentos: segmentarResponsavelSemana(famOutro, seg) },
+                civel:               { dp: civelAtivo, segmentos: segmentarResponsavelSemana(civelAtivo, seg) },
+                atendimentoCriminal: { dp: crimAtivo,  segmentos: segmentarResponsavelSemana(crimAtivo, seg) },
+                audienciaCriminal:   { dp: crimOutro,  segmentos: segmentarResponsavelSemana(crimOutro, seg) },
+                ssu:                 { dp: DPS_CONFIG[6], segmentos: segmentarResponsavelSemana(DPS_CONFIG[6], seg) },
+                silves:              { dp: silvesAtivo, segmentos: segmentarResponsavelSemana(silvesAtivo, seg) },
+                plantao: _escalaBuscarPlantao(seg)
             };
         }
 
@@ -7910,14 +7919,14 @@
             if (!periodo) {
                 if (week) {
                     const fimEscala = (plantaoRegistros || []).reduce((m, r) => (r.data_fim && r.data_fim > m ? r.data_fim : m), '');
-                    if (fimEscala && _isoLocal(week.start) > fimEscala) return aDefinir;
+                    if (fimEscala && _isoLocal(week.mon || week.start) > fimEscala) return aDefinir;
                 }
                 return '<span class="escala-vazio">—</span>';
             }
             let html = esc(periodo.defensor || '—');
             if (periodo.assessoria) html += `<br><small style="color:#64748b">${esc(periodo.assessoria)}</small>`;
             if (week && periodo.data_fim) {
-                const domingo = new Date(week.start); domingo.setDate(domingo.getDate() + 6);
+                const domingo = new Date(week.mon || week.start); domingo.setDate(domingo.getDate() + 6);
                 const fimSemana = _isoLocal(week.end < domingo ? week.end : domingo);
                 if (periodo.data_fim < fimSemana) {
                     const seguinte = new Date(periodo.data_fim + 'T12:00:00'); seguinte.setDate(seguinte.getDate() + 1);
@@ -7930,19 +7939,20 @@
 
         function generateEscalaWeekRowHTML(week) {
             // Dias úteis da semana (mesma janela de segmentarResponsavelSemana)
+            const segunda = week.mon || week.start;
             const uteis = [];
-            for (let i = 0; i < 5; i++) { const x = new Date(week.start); x.setDate(x.getDate() + i); uteis.push(x); }
+            for (let i = 0; i < 5; i++) { const x = new Date(segunda); x.setDate(x.getDate() + i); uteis.push(x); }
             const recessosUteis = uteis.map(_recessoDoDia);
             // Algum dia da semana (seg–dom) no recesso: aviso abaixo do título da semana
             let recessoSemana = null;
             for (let i = 0; i < 7 && !recessoSemana; i++) {
-                const x = new Date(week.start); x.setDate(x.getDate() + i);
+                const x = new Date(segunda); x.setDate(x.getDate() + i);
                 if (x <= week.end) recessoSemana = _recessoDoDia(x);
             }
 
             if (recessosUteis.every(Boolean)) {
                 const r = recessosUteis[0];
-                const plantao = _escalaBuscarPlantao(week.start);
+                const plantao = _escalaBuscarPlantao(segunda);
                 return `<tr>
                     <td class="escala-semana-cell">${formatWeekTitle(week.start, week.end)}</td>
                     <td colspan="5" class="escala-recesso-cell">⚖️ Recesso forense<br><small>${_recessoDescricao(r)}</small></td>
@@ -7982,6 +7992,29 @@
             });
         }
 
+        // Ano da Escala Semanal (independente da barra de Designações). Padrão: ano atual.
+        let escalaAno = (() => {
+            const salvo = parseInt(sessionStorage.getItem('pma-escala-ano'), 10);
+            const anos = _desigAnosDisponiveis();
+            if (anos.includes(salvo)) return salvo;
+            return Math.min(Math.max(new Date().getFullYear(), anos[0]), anos[anos.length - 1]);
+        })();
+
+        function _renderEscalaAnoBar() {
+            const box = document.getElementById('escala-ano-btns');
+            if (!box) return;
+            const hoje = new Date().getFullYear();
+            box.innerHTML = _desigAnosDisponiveis().map(a =>
+                `<button type="button" class="desig-ano-btn${a === escalaAno ? ' active' : ''}" onclick="setEscalaAno(${a})">${a}${a === hoje ? '<span class="desig-ano-hoje">(atual)</span>' : ''}</button>`
+            ).join('');
+        }
+
+        function setEscalaAno(ano) {
+            escalaAno = parseInt(ano, 10);
+            sessionStorage.setItem('pma-escala-ano', String(escalaAno));
+            renderEscalaSemanal();
+        }
+
         function renderEscalaSemanal() {
             const filterDiv  = document.getElementById('escala-filter-container');
             const contentDiv = document.getElementById('escala-content');
@@ -7993,17 +8026,14 @@
                 return;
             }
 
-            // Mesma grade de semanas (segunda a domingo) de Designações Semanais
-            const weeks = [];
-            const mon = new Date(2026, 0, 5);
-            while (mon.getFullYear() === 2026) {
-                const sun = new Date(mon); sun.setDate(sun.getDate() + 6);
-                const end = sun.getFullYear() === 2026 ? sun : new Date(2026, 11, 31);
-                weeks.push({ start: new Date(mon), end, group: getWeekGroup(new Date(mon)) });
-                mon.setDate(mon.getDate() + 7);
-            }
-            // Recesso forense até 06/01: a primeira semana começa em 07/01
-            if (weeks.length > 0) weeks[0].start = new Date(2026, 0, 7);
+            // Mesma grade de semanas de Designações diárias, do ano escolhido na barra da
+            // Escala; `mon` = segunda-feira da semana (base das contas e do Plantão).
+            const ano = escalaAno;
+            _renderEscalaAnoBar();
+            const weeks = _semanasDoAno(ano).map(w => {
+                const mon = new Date(w.start); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+                return { ...w, mon };
+            });
 
             const byMonth = {};
             weeks.forEach(w => {
@@ -8012,7 +8042,7 @@
                 byMonth[m].push(w);
             });
 
-            const currentMonthIdx = new Date().getMonth();
+            const currentMonthIdx = _desigMesPadrao(ano);
 
             filterDiv.innerHTML = '';
             MONTH_IDS_PT.forEach((id, i) => {
@@ -8033,7 +8063,7 @@
 
                 const h3 = document.createElement('h3');
                 h3.style.cssText = 'margin-top:30px;margin-bottom:15px;color:var(--primary-color);';
-                h3.textContent   = `Escala Semanal - ${MONTH_NAMES_PT[mi]} 2026`;
+                h3.textContent   = `Escala Semanal - ${MONTH_NAMES_PT[mi]} ${ano}`;
                 section.appendChild(h3);
 
                 const wrap = document.createElement('div');

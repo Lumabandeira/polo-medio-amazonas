@@ -63,6 +63,15 @@ docs/
 
 ---
 
+## Estado atual (sessão 67 — 11/12/2026)
+
+**Implementado nesta sessão (Escala Semanal → 2027):** barra "📆 Ano" própria na seção
+(`escalaAno`/`setEscalaAno()`), semanas de `_semanasDoAno(ano)` e títulos com o ano. As contas de
+cada semana partem da segunda-feira (`week.mon`): a 1ª semana pós-recesso mostra "Recesso forense
+até 06/01" e quem atua a partir de 07/01 (em jan/2026 esse aviso também passou a aparecer). Grupos
+de 2027 via `_grupoDaDP()`. Plantão de 2027 ainda não cadastrado → "—". Conferido no navegador
+local (dez/2026 inalterado; jan/2027 com A = 1ª, 3ª, 5ª, 11ª em 07–10/01 e B em 11–17/01).
+
 ## Estado atual (sessão 66 — 10/12/2026)
 
 **Implementado nesta sessão (Designações, Férias e Folgas → 2027):** barra "📆 Ano" abaixo das
@@ -83,7 +92,7 @@ Bugfixes junto: `validateWeekendHighlights()` usava ano fixo 2026; `removeWeeken
 tirava o destaque das 2 últimas colunas mesmo em semana parcial sem fim de semana (27–31/12);
 `validateAlternation()` confundia 11ª/12ª com 1ª/2ª e ordenava mal as semanas — acusava erro em
 todas (só no console). Conferido no navegador: 0 erros em 2026 e 2027.
-**Pendente:** Escala Semanal (e outras seções) ainda fixas em 2026. O card "Regra de Alternância"
+**Pendente:** outras seções ainda fixas em 2026. O card "Regra de Alternância"
 fala em pares (1ª×2ª, 3ª×4ª, 5ª×6ª), que continuam valendo em 2027 — só mudou quem começa junto.
 
 ## Estado atual (sessão 65 — 10/12/2026)

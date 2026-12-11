@@ -85,7 +85,6 @@ por padrão: o mês atual no ano corrente, janeiro nos demais (`_desigMesPadrao(
   Botões de mês mostram a quantidade. Resumo ganhou chips com o total de dias por tipo no ano.
 - **Designações diárias:** semanas de `_semanasDoAno(ano)` — 1ª semana começa no dia seguinte ao
   recesso de janeiro; grupo A/B pela segunda-feira (`getWeekGroup`, contínuo desde 05/01/2026).
-- A Escala Semanal **ainda** é só de 2026 (mesma grade fixa antiga).
 - **Grupos A/B por período:** destaque e pares da Escala usam `_grupoDaDP(dp, data)` (nunca
   `dp.group` direto) — em 2027+ Grupo A = ímpares (1ª, 3ª, 5ª, 11ª) e B = pares (2ª, 4ª, 6ª, 12ª) (`GRUPOS_A_PARTIR`).
 
@@ -329,8 +328,15 @@ isolado: `filterEscalaByMonth()` só busca dentro de `#escala-content`, não afe
 filtro de `#designacoes-content`). Não existe nenhum Firestore próprio nem edição —
 tudo é calculado em `renderEscalaSemanal()` a partir de outras fontes já existentes:
 
-- **Semanas**: mesma grade segunda-domingo do ano (com o ajuste do recesso forense,
-  1ª semana começa 07/01) usada em `renderDesignacoes()`.
+- **Ano (desde 11/12/2026):** barra "📆 Ano" própria (`#escala-ano-bar`, `escalaAno`/`setEscalaAno()`,
+  `sessionStorage['pma-escala-ano']`), independente da barra de Designações; mesmos anos
+  (`_desigAnosDisponiveis()`) e mesmo visual (`.desig-ano-btn`). Mês aberto: o atual no ano
+  corrente, janeiro nos demais.
+- **Semanas**: `_semanasDoAno(ano)`, a mesma grade de `renderDesignacoes()` (1ª semana começa
+  depois do recesso, 07/01). Cada semana leva `mon` (segunda-feira): as contas por dia, o aviso
+  de recesso e a busca do Plantão partem de `mon`, não do 1º dia exibido — por isso a semana
+  "7 a 10 de Janeiro" mostra "⚖️ Recesso forense até 06/01" + quem atua "a partir de 07/01".
+- **Grupos**: `_escalaParDaSemana()` usa `_grupoDaDP()` — em 2027 Grupo A = 1ª, 3ª, 5ª, 11ª.
 - **Quem faz Atendimento vs. Audiência**: reaproveita `DPS_CONFIG`/`getWeekGroup()` —
   a mesma lógica que já destaca amarelo/azul em Designações Semanais. Dentro de cada
   par (1ª/2ª Família, 3ª/4ª Cível, 5ª/6ª Criminal, 11ª/12ª Silves), a DP do grupo
