@@ -96,6 +96,16 @@ por padrão: o mês atual no ano corrente, janeiro nos demais (`_desigMesPadrao(
   (`.dia-recesso`) e etiqueta "⚖️ Recesso" (`.recesso-badge`), sem tirar os badges de afastamento.
   Só exibição — não entra em `afastamentos[]` nem muda o clique do dia.
 
+## Diário Oficial — ano
+
+Barra "📆 Ano" (`#diario-ano-btns`, `diarioAno`/`setDiarioAno()`, `sessionStorage['pma-diario-ano']`)
+desde 11/12/2026. O JSON continua **um arquivo só** — `docs/diario-oficial-completo-2026.json`,
+apesar do nome — e a automação (`verificar-diario-completo.py`) acrescenta nele as edições de 2027
+(a numeração das edições é contínua, não recomeça no ano). A tela guarda o JSON inteiro em
+`_diarioDados` e mostra só as edições cujo `data` começa com o ano escolhido; título
+(`#diario-titulo`) e os 3 contadores também são do ano. Ao trocar de ano, busca e categoria
+continuam (a categoria volta para "Todos" se não existir no ano). Ano sem edições: mensagem.
+
 ## Diário Oficial — filtros por categoria
 
 Os botões de filtro são montados a partir das categorias presentes no JSON; rótulo em

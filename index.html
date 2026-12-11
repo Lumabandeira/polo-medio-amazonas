@@ -4443,7 +4443,11 @@
         <!-- Tab: Diário Oficial -->
         <div id="diario-oficial" class="tab-content">
             <div class="card">
-                <h2>📰 Diário Oficial — Polo Médio Amazonas 2026</h2>
+                <h2 id="diario-titulo">📰 Diário Oficial — Polo Médio Amazonas 2026</h2>
+                <div class="escala-ano-bar" style="margin:4px 0 12px">
+                    <span class="desig-ano-label">📆 Ano</span>
+                    <div class="desig-ano-btns" id="diario-ano-btns"></div>
+                </div>
                 <p style="color: var(--text-secondary); margin-bottom: 25px; line-height: 1.7;">
                     Portarias e atos publicados no Diário Oficial da DPE/AM relativos ao
                     <strong>Polo Médio Amazonas</strong>.
@@ -11161,16 +11165,48 @@
         let diarioLoaded = false;
         let filtroCategoria = '';
 
-        async function renderDiario() {
-            if (diarioLoaded) return;
+        // Ano exibido (barra "📆 Ano", mesmo componente das outras seções). O JSON
+        // continua um arquivo só (diario-oficial-completo-2026.json, apesar do nome):
+        // a automação acrescenta as edições de 2027 nele, e a tela filtra pelo campo `data`.
+        let diarioAno = (() => {
+            const salvo = parseInt(sessionStorage.getItem('pma-diario-ano'), 10);
+            const anos = _desigAnosDisponiveis();
+            if (anos.includes(salvo)) return salvo;
+            return Math.min(Math.max(new Date().getFullYear(), anos[0]), anos[anos.length - 1]);
+        })();
+        let _diarioDados = null; // JSON inteiro (todas as edições, todos os anos)
+
+        function setDiarioAno(ano) {
+            diarioAno = parseInt(ano, 10);
+            sessionStorage.setItem('pma-diario-ano', String(diarioAno));
+            renderDiario(true).then(() => searchDiario()); // mantém busca e categoria
+        }
+
+        function _diarioRenderAnoBar() {
+            const el = document.getElementById('diario-ano-btns');
+            const hojeAno = new Date().getFullYear();
+            if (el) el.innerHTML = _desigAnosDisponiveis().map(a =>
+                `<button type="button" class="desig-ano-btn${a === diarioAno ? ' active' : ''}" onclick="setDiarioAno(${a})">${a}${a === hojeAno ? '<span class="desig-ano-hoje">(atual)</span>' : ''}</button>`
+            ).join('');
+            const t = document.getElementById('diario-titulo');
+            if (t) t.textContent = `📰 Diário Oficial — Polo Médio Amazonas ${diarioAno}`;
+        }
+
+        async function renderDiario(forcar = false) {
+            if (diarioLoaded && !forcar) return;
+            _diarioRenderAnoBar();
             const container = document.getElementById('diario-lista');
-            container.innerHTML = '<p style="text-align:center;padding:40px;color:var(--text-secondary);">⏳ Carregando portarias...</p>';
+            if (!_diarioDados)
+                container.innerHTML = '<p style="text-align:center;padding:40px;color:var(--text-secondary);">⏳ Carregando portarias...</p>';
             try {
-                // Tenta o novo JSON completo primeiro; cai no antigo se não existir
-                let resp = await fetch('docs/diario-oficial-completo-2026.json');
-                if (!resp.ok) resp = await fetch('docs/diario-oficial-polo-medio-2026.json');
-                if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                const data = await resp.json();
+                if (!_diarioDados) {
+                    // Tenta o novo JSON completo primeiro; cai no antigo se não existir
+                    let resp = await fetch('docs/diario-oficial-completo-2026.json');
+                    if (!resp.ok) resp = await fetch('docs/diario-oficial-polo-medio-2026.json');
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    _diarioDados = await resp.json();
+                }
+                const data = _diarioDados.filter(e => String(e.data || '').startsWith(String(diarioAno)));
                 diarioLoaded = true;
 
                 // Suporte ao novo formato (portarias_estruturadas) e ao legado (portarias)
@@ -11194,10 +11230,12 @@
                 ));
                 if (comAtos.some(e => (e.plantao_polo || []).length)) todasCats.add('plantao');
 
+                // A categoria escolhida continua ativa ao trocar de ano (se existir no ano)
+                if (filtroCategoria && !todasCats.has(filtroCategoria)) filtroCategoria = '';
                 let filtrosHtml = '<div class="diario-filtros" id="diario-filtros">'
-                    + '<button class="filtro-btn ativo" onclick="filtrarCategoria(\'\', this)">Todos</button>';
+                    + '<button class="filtro-btn' + (filtroCategoria ? '' : ' ativo') + '" onclick="filtrarCategoria(\'\', this)">Todos</button>';
                 todasCats.forEach(cat => {
-                    filtrosHtml += '<button class="filtro-btn" onclick="filtrarCategoria(\''
+                    filtrosHtml += '<button class="filtro-btn' + (cat === filtroCategoria ? ' ativo' : '') + '" onclick="filtrarCategoria(\''
                         + cat + '\', this)">' + (CAT_LABELS[cat] || cat) + '</button>';
                 });
                 filtrosHtml += '</div>';
@@ -11276,6 +11314,9 @@
                     html += '</div></div>';
                 });
 
+                if (!comAtos.length)
+                    html += '<p style="text-align:center;padding:30px;color:var(--text-secondary);">Nenhuma edição de '
+                        + diarioAno + ' com atos do polo ainda. A verificação automática roda todo dia às 4h.</p>';
                 container.innerHTML = html;
 
             } catch (e) {

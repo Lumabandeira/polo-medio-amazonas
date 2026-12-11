@@ -65,6 +65,10 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Diário Oficial → 2027:** barra "📆 Ano" (`diarioAno`/`setDiarioAno()`); título e contadores
+do ano. O JSON segue único (`diario-oficial-completo-2026.json`, nome mantido de propósito para não
+mexer na automação, que já acrescenta as edições de 2027 nele); a tela filtra por `data`.
+
 **Viagens e Eventos → 2027:** botões de ano (Calendário e Lista) gerados de
 `_desigAnosDisponiveis()`; a Lista filtra por sobreposição com o ano/mês (evento que atravessa a
 virada aparece nos dois). **Audiências:** verificado, nada a ajustar (semana ISO, 2026-W53 =
