@@ -65,6 +65,10 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Atribuições → 2027:** verificado, não depende de ano (mostra os titulares vigentes hoje). Só
+corrigido `_atrResolverDefensor()`: usava `toISOString()` (UTC) e, a partir das 20h em Manaus, já
+mostrava o titular do dia seguinte; agora `_isoLocal(new Date())`.
+
 **Prestação de Contas → 2027:** verificado, não depende de ano (lista por status/tomador). Só
 corrigido `_pcAplicacaoVencida()`: usava `toISOString()` (UTC) e marcava "⚠ prazo encerrado" um dia
 antes, a partir das 20h em Manaus; agora `_isoLocal(new Date())`.

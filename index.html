@@ -8398,7 +8398,7 @@
             const dp = defensorias && defensorias[dpKey];
             if (!dp || !dp.historico_titulares) return { nome: 'Vaga', vaga: true };
 
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = _isoLocal(new Date()); // data local (toISOString é UTC: virava o dia às 20h em Manaus)
             let best = null, bestStart = null;
             for (const h of dp.historico_titulares) {
                 if (h.inicio > todayStr) continue;
