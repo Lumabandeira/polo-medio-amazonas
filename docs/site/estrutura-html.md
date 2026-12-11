@@ -800,6 +800,11 @@ tipos de evento guardados em coleções separadas:
 | 1 | 🧳 Eventos e Próximas Viagens Previstas | `data_inicio`, `data_fim`, `membro`, `motivo` + processo/portaria (ver abaixo) | `viagens_tabela1_admin/{id}` | `pma-viagens-tabela1` |
 | 2 | 📅 Viagens Trimestrais | `local`, `data_inicio`, `data_fim`, `motivo`, `membro` + processo/portaria (ver abaixo) | `viagens_tabela2_admin/{id}` | `pma-viagens-tabela2` |
 
+**Anos (desde 11/12/2026):** os botões de ano do Calendário e da Lista saem de
+`_desigAnosDisponiveis()` (2026 até o ano seguinte ao atual), não mais fixos em 2026/2027. A Lista
+mostra o evento se ele **tocar** o ano/mês escolhido (antes era só pela data de início): uma viagem
+de 28/12/2026 a 03/01/2027 aparece em 2026/Dezembro e em 2027/Janeiro.
+
 **Sub-abas em cartões (sessão 64):** os 3 botões (📅 Calendário, 📋 Lista, 🚤 Lanchas) são cartões
 com ícone, título e descrição (`.vst-ico`/`.vst-tit`/`.vst-desc`), no mesmo formato das abas de
 Designações (`.tab-button`), mas com classe própria `.viagens-subtab-btn` (o `.tab-button` é mexido

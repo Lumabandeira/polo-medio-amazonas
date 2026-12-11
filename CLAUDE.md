@@ -65,6 +65,11 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Viagens e Eventos → 2027:** botões de ano (Calendário e Lista) gerados de
+`_desigAnosDisponiveis()`; a Lista filtra por sobreposição com o ano/mês (evento que atravessa a
+virada aparece nos dois). **Audiências:** verificado, nada a ajustar (semana ISO, 2026-W53 =
+28/12/2026–03/01/2027, igual ao script de limpeza em Python).
+
 **Férias Equipe → 2027:** já funcionava para qualquer ano; corrigido só o título e os botões de
 ano, que eram fixos no HTML ("2026"/2026 ativo) e não acompanhavam o ano aberto — em 01/01/2027 o
 calendário abriria em 2027 com título de 2026. Agora `_equipeSincronizarAno()` (chamada em

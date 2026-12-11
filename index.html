@@ -10678,8 +10678,7 @@
                 <div id="viagens-view-calendario" style="display:${_viagensSubTab === 'calendario' ? 'block' : 'none'}">
                     <div class="viagens-cal-nav">
                         <div style="display:flex;gap:8px;">
-                            <button type="button" class="viagens-cal-year-btn" data-ano="2026" onclick="_viagensMudarAno(2026)">2026</button>
-                            <button type="button" class="viagens-cal-year-btn" data-ano="2027" onclick="_viagensMudarAno(2027)">2027</button>
+                            ${_desigAnosDisponiveis().map(a => `<button type="button" class="viagens-cal-year-btn" data-ano="${a}" onclick="_viagensMudarAno(${a})">${a}</button>`).join('')}
                         </div>
                     </div>
                     <div id="viagens-cal-mes-filtro" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"></div>
@@ -11083,7 +11082,7 @@
             const el = document.getElementById('viagens-lista-filtro-' + n);
             if (!el) return;
             const atual = _viagensListaFiltro[n];
-            let html = [2026, 2027].map(ano =>
+            let html = _desigAnosDisponiveis().map(ano =>
                 `<button type="button" class="viagens-filtro-btn${atual.ano === ano ? ' active' : ''}" onclick="_viagensFiltrarAno(${n},${ano})">${ano}</button>`
             ).join('');
             html += `<button type="button" class="viagens-filtro-btn${atual.mes === 'todos' ? ' active' : ''}" onclick="_viagensFiltrarMes(${n},'todos')">Ano todo</button>`;
@@ -11126,8 +11125,12 @@
             if (!tbody) return;
             const isAdmin = userRole === 'admin';
             const filtro  = _viagensListaFiltro[n];
-            let eventos = (_viagensEventos[n] || []).filter(ev => ev.data_inicio.substring(0, 4) === String(filtro.ano));
-            if (filtro.mes !== 'todos') eventos = eventos.filter(ev => ev.data_inicio.substring(5, 7) === filtro.mes);
+            // Evento entra se tocar o ano/mês escolhido (não só pelo início): uma viagem de
+            // 28/12/2026 a 03/01/2027 aparece em 2026 e em 2027 (e em Dezembro e Janeiro).
+            const ini = filtro.mes === 'todos' ? `${filtro.ano}-01-01` : `${filtro.ano}-${filtro.mes}-01`;
+            const fim = filtro.mes === 'todos' ? `${filtro.ano}-12-31`
+                : `${filtro.ano}-${filtro.mes}-${String(new Date(filtro.ano, Number(filtro.mes), 0).getDate()).padStart(2, '0')}`;
+            let eventos = (_viagensEventos[n] || []).filter(ev => ev.data_inicio <= fim && (ev.data_fim || ev.data_inicio) >= ini);
             const cidade = n === 2 ? _viagensListaCidade : 'todas';
             if (cidade !== 'todas') eventos = eventos.filter(ev => (ev.local || '').trim().toLowerCase() === cidade.toLowerCase());
 
