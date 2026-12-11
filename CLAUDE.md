@@ -65,6 +65,23 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Pendências da revisão para 2027 (deixadas para outro dia, a pedido da usuária):**
+Já revisados para 2027: Designações, Escala Semanal, Plantão, Férias Equipe, Audiências, Viagens e
+Eventos, Diário Oficial, Prestação de Contas e Atribuições. Falta:
+1. **Adote uma Comarca** — revisar para 2027 (cabeçalho fixo "14º Ciclo… 16/03 a 15/06/2026").
+2. **Estagiários e Residentes** — revisar (datas de início/fim e prazos por mês).
+3. **Fichas do Dia** — conferir rapidamente (depende da data do dia).
+4. **`<title>` da página** fixo em "Polo Médio Amazonas - Designações e Calendário 2026".
+5. **Mesmo bug de fuso (UTC)** já corrigido em Prestação de Contas e Atribuições, em mais 3 lugares
+   — trocar `new Date().toISOString().split('T')[0]` por `_isoLocal(new Date())`:
+   `getCurrentTitular()` dentro de `renderDefensorias()` (aba Defensorias troca o titular às 20h
+   do dia anterior), `_renderEntradas()` e `_adicionarEntrada()` (cadastro de titulares, admin:
+   o "Último dia" sai com a data de amanhã depois das 20h).
+6. **Teste geral em janeiro/2027** com dados reais: recesso até 06/01/2027 e Grupo A em 07/01,
+   plantão da 1ª semana na Escala Semanal, seções abrindo em 2027 sozinhas.
+7. **Usuária:** cadastrar o plantão de 2027 e a portaria geral de 2027 (Plantão → ano 2027 →
+   "Editar link") quando publicados — sem isso a coluna Plantão da Escala Semanal fica "—".
+
 **Atribuições → 2027:** verificado, não depende de ano (mostra os titulares vigentes hoje). Só
 corrigido `_atrResolverDefensor()`: usava `toISOString()` (UTC) e, a partir das 20h em Manaus, já
 mostrava o titular do dia seguinte; agora `_isoLocal(new Date())`.
@@ -123,7 +140,7 @@ Bugfixes junto: `validateWeekendHighlights()` usava ano fixo 2026; `removeWeeken
 tirava o destaque das 2 últimas colunas mesmo em semana parcial sem fim de semana (27–31/12);
 `validateAlternation()` confundia 11ª/12ª com 1ª/2ª e ordenava mal as semanas — acusava erro em
 todas (só no console). Conferido no navegador: 0 erros em 2026 e 2027.
-**Pendente:** outras seções ainda fixas em 2026. O card "Regra de Alternância"
+**Pendente:** outras seções ainda fixas em 2026 (lista atualizada em "Pendências da revisão para 2027", sessão 67). O card "Regra de Alternância"
 fala em pares (1ª×2ª, 3ª×4ª, 5ª×6ª), que continuam valendo em 2027 — só mudou quem começa junto.
 
 ## Estado atual (sessão 65 — 10/12/2026)
