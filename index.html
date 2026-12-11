@@ -13003,7 +13003,7 @@
         // ainda está aberto — depois de concluído, o vencimento do prazo é esperado).
         function _pcAplicacaoVencida(p) {
             if (!p || !p.data_fim_aplicacao || p.status === 'concluido') return false;
-            return p.data_fim_aplicacao < new Date().toISOString().split('T')[0];
+            return p.data_fim_aplicacao < _isoLocal(new Date()); // data local (toISOString é UTC: virava o dia às 20h em Manaus)
         }
         const PC_UG_CONCEDENTE_PADRAO = {
             cnpj: '19.421.427/0001-91 - Defensoria Pública do Estado do Amazonas - DPE/AM'

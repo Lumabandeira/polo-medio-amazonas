@@ -65,6 +65,10 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Prestação de Contas → 2027:** verificado, não depende de ano (lista por status/tomador). Só
+corrigido `_pcAplicacaoVencida()`: usava `toISOString()` (UTC) e marcava "⚠ prazo encerrado" um dia
+antes, a partir das 20h em Manaus; agora `_isoLocal(new Date())`.
+
 **Diário Oficial → 2027:** barra "📆 Ano" (`diarioAno`/`setDiarioAno()`); título e contadores
 do ano. O JSON segue único (`diario-oficial-completo-2026.json`, nome mantido de propósito para não
 mexer na automação, que já acrescenta as edições de 2027 nele); a tela filtra por `data`.
