@@ -65,6 +65,13 @@ docs/
 
 ## Estado atual (sessão 67 — 11/12/2026)
 
+**Implementado nesta sessão (Plantão → 2027):** barra "📆 Ano" (`plantaoAno`/`setPlantaoAno()`):
+a tela mostra só os períodos do ano (o que atravessa a virada aparece nos dois). Link geral da
+portaria **por ano** em `secoes/plantao_info` (2026 nos campos de topo; demais anos em
+`por_ano.{ano}`, gravado com merge). Corrigido o bug pendente de escape de HTML nesse link.
+"✏️ renomear" lote vale para todos os anos; "Novo período" sugere o lote do ano exibido; selo
+"atual" com data local. Testado no navegador com Firestore simulado.
+
 **Implementado nesta sessão (Escala Semanal → 2027):** barra "📆 Ano" própria na seção
 (`escalaAno`/`setEscalaAno()`), semanas de `_semanasDoAno(ano)` e títulos com o ano. As contas de
 cada semana partem da segunda-feira (`week.mon`): a 1ª semana pós-recesso mostra "Recesso forense
@@ -1128,12 +1135,6 @@ Console. Tudo testado e validado com dados reais.
 **O que falta implementar:**
 - Cadastrar os outros 36 usuários restantes no Firebase (1 admin + 35 viewers)
 - Dados privados da equipe (WhatsApp, contatos internos)
-- **Bugfix pendente:** escape de HTML no campo "Editar link" do topo do Plantão
-  (`_plantaoCarregarInfo()`, `linkEl.innerHTML = ...` em `index.html`, perto de
-  `index.html:9057-9064`) — `nome` e `url` de `secoes/plantao_info` entram direto no HTML sem
-  `esc()`/`_escAttr()`, mais grave que o bug de aspas no `href` já corrigido na sessão 35 (aqui
-  dá pra injetar tag inteira, não só quebrar o atributo). Bug antigo, não introduzido na sessão
-  35 — só notado ao corrigir os outros links de portaria do Plantão.
 - **Bugfix pendente:** o mesmo bug de duplicação por clique-prematuro no seed do Plantão (corrigido
   na sessão 35 — ver `plantaoCarregouUmaVez` / revalidação direta no Firestore em
   `_plantaoImportarSeed()`) também existe em Viagens e Eventos: `_viagensImportarSeed(n)`

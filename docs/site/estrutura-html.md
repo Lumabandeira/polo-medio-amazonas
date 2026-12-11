@@ -202,6 +202,14 @@ Lista dinâmica (não mais tabela de tamanho fixo) na coleção `plantao_admin/{
 (texto livre — plantonistas nem sempre são os 6 titulares do polo), `criado_por`,
 `criado_em`. Renderizada por `renderPlantao()`, ordenada por `data_inicio`.
 
+**Ano (desde 11/12/2026):** barra "📆 Ano" (mesmo componente `.desig-ano-btn`) abaixo do título,
+estado `plantaoAno`/`setPlantaoAno()` (`sessionStorage['pma-plantao-ano']`). A tela mostra só os
+períodos que tocam o ano (`_plantaoRegistrosDoAno()`); um período que atravessa a virada aparece
+nos dois anos. Ano sem períodos: mensagem "Nenhum período de plantão cadastrado para {ano} ainda".
+"➕ Novo período" sugere o lote do último período **do ano exibido**. "✏️ renomear" vale para todos
+os períodos com aquele `lote_nome`, de qualquer ano. A Escala Semanal continua lendo todos os
+`plantaoRegistros` (não depende do ano do Plantão).
+
 **Agrupamento por lote (`lote_nome`):** cada período tem um campo opcional
 `lote_nome` (texto livre, ex. "3º Trimestre 2026") identificando a leva de
 períodos publicada de uma vez — a administração decide o formato a cada vez
@@ -312,9 +320,13 @@ Plantão é 100% manual, com duas vias:
 **Descrição/link da portaria (editável):** logo abaixo do título, campo de texto
 + link opcional, mesmo padrão do link de resolução em Atribuições
 (`_atrEditarResolucao`/`_atrSalvarResolucao`) — aqui `_plantaoEditarInfo()` /
-`_plantaoSalvarInfo()` / `_plantaoCarregarInfo()`, gravando em `secoes/plantao_info`
-(`nome`, `url`). Se o documento não existir ou os campos estiverem vazios, cai no
-texto padrão `PLANTAO_INFO_PADRAO` (constante em `index.html`).
+`_plantaoSalvarInfo()` / `_plantaoCarregarInfo()`, gravando em `secoes/plantao_info`.
+**Um link por ano** (desde 11/12/2026): 2026 continua nos campos de topo `nome`/`url`; os outros
+anos em `por_ano.{ano}.{nome,url}` (`_plantaoInfoDoDoc()`); gravação com `set(..., {merge:true})`
+para um ano não apagar o outro. Padrão sem cadastro: `PLANTAO_INFO_PADRAO` em 2026 e
+"Portaria de {ano} ainda não cadastrada" nos demais (`_plantaoInfoPadrao()`). O fallback da
+coluna Portaria de cada linha usa o link do ano do `data_inicio` da linha (`plantaoInfoPorAno`).
+`nome`/`url` agora passam por `esc()`/`_escAttr()` (corrige o bug pendente de injeção de HTML).
 
 Cache local: `pma-plantao-fs` (docs brutos de `plantao_admin`, mesmo padrão de
 `pma-equipe-fs`).
