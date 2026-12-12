@@ -8349,5 +8349,30 @@
         "resumo": "Altera o período do deslocamento da servidora Larice Bruce a Urucará (Portaria 967/2026) para 28/09 a 02/10/2026"
       }
     ]
+  },
+  {
+    "edicao": 2789,
+    "data": "2026-12-11",
+    "data_formatada": "11/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2789-2026__publicada_em_11_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 231/2026-GDPG/DPE/AM",
+        "sei": "26.0.000016717-6",
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "defensor",
+          "designacoes",
+          "comarca"
+        ],
+        "trechos": [
+          "I - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Eliaquim Antunes de Souza Santos para atuar na 11ª Defensoria Pública do Polo do Médio Amazonas (Silves), nos dias 09, 10, 11, 15, 16, 17 e 18 de dezembro de 2026",
+          "II - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Eliaquim Antunes de Souza Santos para atuar na 12ª Defensoria Pública do Polo do Médio Amazonas (Silves), nos dias 09, 10, 11, 15, 16, 17 e 18 de dezembro de 2026"
+        ],
+        "resumo": "Designa Eliaquim Antunes de Souza Santos para atuar cumulativamente na 11ª e 12ª Defensoria Pública do Polo do Médio Amazonas (Silves) em dezembro de 2026"
+      }
+    ]
   }
 ]
