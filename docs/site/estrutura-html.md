@@ -180,6 +180,10 @@ Substituições (rótulo "Coordenação do Polo" via `dpDisplayLabel()`).
   pula as duas checagens de limite quando `desig.dp === DP_COORD` (fim ≥ início e sobreposição entre
   substitutos continuam valendo). Aviso azul `.dp-coord-aviso` no bloco da Coordenação do formulário.
   Lista de Substituições/popup mostram o período da portaria; o Calendário marca só os dias do afastamento.
+- **Próprio afastado como substituto (desde 15/12/2026):** só na Coordenação, o seletor de
+  substituto inclui o próprio defensor afastado — ele pode seguir na coordenação durante
+  férias/folga, embora não ocupe as DPs. `_criarSubstitutoRow()` passa `null` (em vez do ausente)
+  para `_opcoesSubstituto()` quando `dpKey === DP_COORD`; nas DPs o afastado continua fora da lista.
 - Afastamentos gravados antes da sessão 55 não têm a coordenação em `designacoes_dp`; é preciso
   reeditá-los para registrar quem assumiu.
 

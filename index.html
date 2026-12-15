@@ -5648,6 +5648,8 @@
 
         // Retorna opções de substituto excluindo o defensor ausente
         // Inclui apenas membros ativos do polo — qualquer outro vai em "Outro"
+        // Na Coordenação do Polo o próprio afastado pode continuar exercendo a função
+        // durante férias/folga, então _criarSubstitutoRow() passa null e ele aparece na lista.
         function _opcoesSubstituto(defensorAusente, subSelecionado) {
             const defs = jsonDesignacoes?.defensores || {};
             const opts = Object.entries(defs)
@@ -5681,7 +5683,7 @@
                         <label>Substituto</label>
                         <select class="sub-select" onchange="onSubstitutoChange(this)">
                             <option value="">ainda não definido</option>
-                            ${_opcoesSubstituto(defensorAusente, subVal)}
+                            ${_opcoesSubstituto(dpKey === DP_COORD ? null : defensorAusente, subVal)}
                         </select>
                         <input type="text" class="sub-outro-nome"
                             placeholder="Nome completo do defensor"

@@ -63,6 +63,15 @@ docs/
 
 ---
 
+## Estado atual (sessão 68 — 15/12/2026)
+
+**Implementado nesta sessão (formulário de afastamento → Coordenação do Polo):** o seletor de
+substituto da Coordenação passa a incluir o próprio defensor afastado, que pode continuar na
+coordenação durante férias/folga (nas DPs ele segue excluído). `_criarSubstitutoRow()` passa `null`
+para `_opcoesSubstituto()` quando `dpKey === DP_COORD`. Testado com node sobre as funções do
+`index.html` (Coordenação lista o afastado, 3ª DP não, valor salvo volta selecionado); não
+conferido no navegador. Ver `docs/site/estrutura-html.md` (seção "Coordenação do Polo").
+
 ## Estado atual (sessão 67 — 11/12/2026)
 
 **Pendências da revisão para 2027 (deixadas para outro dia, a pedido da usuária):**

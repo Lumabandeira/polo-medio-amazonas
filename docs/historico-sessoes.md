@@ -4,6 +4,12 @@
 
 ---
 
+## Sessão 68 — 15/12/2026
+
+- **Coordenação do Polo → próprio afastado como substituto:** no formulário de afastamento, o
+  seletor de substituto da Coordenação inclui o próprio defensor afastado (ele pode seguir na
+  coordenação durante férias/folga sem ocupar as DPs). Nas DPs continua excluído.
+
 ## Sessão 65 — 10/12/2026
 
 - **Diário Oficial → conferência das edições 2784, 2786 e 2787** (02, 04 e 09/12), que não tinham
