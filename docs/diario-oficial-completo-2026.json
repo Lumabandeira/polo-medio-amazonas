@@ -8374,5 +8374,101 @@
         "resumo": "Designa Eliaquim Antunes de Souza Santos para atuar cumulativamente na 11ª e 12ª Defensoria Pública do Polo do Médio Amazonas (Silves) em dezembro de 2026"
       }
     ]
+  },
+  {
+    "edicao": 2791,
+    "data": "2026-12-16",
+    "data_formatada": "16/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2791-2026__publicada_em_16_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 1285/2026-GSPG/DPE/AM",
+        "sei": "26.0.000017697-3",
+        "sgi": null,
+        "categorias": [
+          "defensor",
+          "designacoes"
+        ],
+        "trechos": [
+          "I - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Miguel Eduardo de Azevedo Martins Filho para atuar na Defensoria Pública de Rio Preto da Eva, no período de 14 de janeiro de 2027 a 31 de março de 2027;"
+        ],
+        "resumo": "Designa Miguel Eduardo de Azevedo Martins Filho para atuar cumulativamente na DP de Rio Preto da Eva de 14/01/2027 a 31/03/2027"
+      },
+      {
+        "numero": "Portaria Nº 1286/2026-GSPG/DPE/AM",
+        "sei": "26.0.000015315-9",
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "plantao",
+          "defensor",
+          "servidor"
+        ],
+        "trechos": [
+          "I - ESTABELECER a escala de Plantão dos Polos do Interior e Unidades da Região Metropolitana, para o período de 20/12/2026 a 06/01/2027, conforme anexos.",
+          "Polo do Médio Amazonas | Plantão Cível e de Família | Pedro Henrique Pereira Paiva (R) | Pedro Henrique Pereira Paiva (R) | Pedro Henrique Pereira Paiva (R) | Emilly Bianca Ferreira dos Santos (F)",
+          "Polo do Médio Amazonas | Assessoria | Fábio Bastos de Souza | Larice Bruce Pereira | Fábio Bastos de Souza | Larice Bruce Pereira",
+          "Polo do Médio Amazonas | Plantão Cível e de Família | Emilly Bianca Ferreira dos Santos (R) | Enio Jorge Lima Barbalho Junior (R) | Enio Jorge Lima Barbalho Junior (R) | Enio Jorge Lima Barbalho Junior (R)",
+          "Polo do Médio Amazonas | Assessoria | Luma Karolayne Pantoja Bandeira | Fábio Bastos de Souza | Luma Karolayne Pantoja Bandeira | Natália Cristina de Moraes",
+          "VI - DETERMINAR a seguinte escala de substituição entre os Polos do Interior e Unidades da Região Metropolitana para atuarem reciprocamente como substitutos automáticos em casos de impedimento e suspeição de seus membros plantonistas: Polo do Rio Negro-Solimões | Polo do Médio Amazonas"
+        ],
+        "resumo": "Estabelece a escala de plantão do recesso forense (20/12/2026 a 06/01/2027) dos Polos do Interior, incluindo o Polo do Médio Amazonas"
+      }
+    ],
+    "plantao_polo": [
+      {
+        "data_inicio": "2026-12-20",
+        "data_fim": "2026-12-22",
+        "defensor": "Pedro Henrique Pereira Paiva (R)",
+        "assessoria": "Fábio Bastos de Souza"
+      },
+      {
+        "data_inicio": "2026-12-23",
+        "data_fim": "2026-12-24",
+        "defensor": "Pedro Henrique Pereira Paiva (R)",
+        "assessoria": "Larice Bruce Pereira"
+      },
+      {
+        "data_inicio": "2026-12-25",
+        "data_fim": "2026-12-26",
+        "defensor": "Pedro Henrique Pereira Paiva (R)",
+        "assessoria": "Fábio Bastos de Souza"
+      },
+      {
+        "data_inicio": "2026-12-27",
+        "data_fim": "2026-12-29",
+        "defensor": "Emilly Bianca Ferreira dos Santos (F)",
+        "assessoria": "Larice Bruce Pereira"
+      },
+      {
+        "data_inicio": "2026-12-30",
+        "data_fim": "2026-12-31",
+        "defensor": "Emilly Bianca Ferreira dos Santos (R)",
+        "assessoria": "Luma Karolayne Pantoja Bandeira"
+      },
+      {
+        "data_inicio": "2027-01-01",
+        "data_fim": "2027-01-02",
+        "defensor": "Enio Jorge Lima Barbalho Junior (R)",
+        "assessoria": "Fábio Bastos de Souza"
+      },
+      {
+        "data_inicio": "2027-01-03",
+        "data_fim": "2027-01-04",
+        "defensor": "Enio Jorge Lima Barbalho Junior (R)",
+        "assessoria": "Luma Karolayne Pantoja Bandeira"
+      },
+      {
+        "data_inicio": "2027-01-05",
+        "data_fim": "2027-01-06",
+        "defensor": "Enio Jorge Lima Barbalho Junior (R)",
+        "assessoria": "Natália Cristina de Moraes"
+      }
+    ],
+    "plantao_polo_portaria": {
+      "numero": "PORTARIA Nº 1286/2026-GSPG/DPE/AM",
+      "texto": "ESTABELECER a escala de Plantão dos Polos do Interior e Unidades da Região Metropolitana, para o período de 20/12/2026 a 06/01/2027, conforme anexos."
+    }
   }
 ]

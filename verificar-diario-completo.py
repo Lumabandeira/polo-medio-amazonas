@@ -396,8 +396,12 @@ def extract_pdf_text(pdf_bytes: bytes) -> str:
 # ─── Escala de plantão do Polo (tabela) ──────────────────────────────────────
 
 _RE_POLO_MEDIO = re.compile(r"Polo\s+(?:do\s+)?M[eé]dio\s+Amazonas", re.IGNORECASE)
+# Cabeçalho de coluna: "09) 24/08 a 30/08" (escala trimestral) ou, no anexo do
+# recesso forense (Edição 2791), "20/12/2026 a 22/12/2026 (três dias)" — sem o
+# número de ordem e com a duração entre parênteses.
 _RE_SEMANA     = re.compile(
-    r"^\d{1,2}\)\s*(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\s*a\s*(\d{1,2})/(\d{1,2})(?:/(\d{4}))?$"
+    r"^(?:\d{1,2}\)\s*)?(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\s*a\s*(\d{1,2})/(\d{1,2})(?:/(\d{4}))?"
+    r"(?:\s*\([^)]*\))?$"
 )
 
 
@@ -570,6 +574,9 @@ def extrair_portaria_escala_plantao(pdf_bytes: bytes) -> dict | None:
         candidatos = []
         for m in _RE_INCISO_I.finditer(texto):
             inciso = re.sub(r"\s+", " ", m.group(1)).strip()
+            # Inciso terminado em "." (não ";"/":") avança até o rodapé de
+            # assinatura da página (Edição 2791) — corta ali.
+            inciso = re.split(r"\s*(?:Assinado digitalmente|[A-ZÇ]+-FEIRA,|S[ÁA]BADO,|DOMINGO,)", inciso)[0].strip()
             seguinte = texto[m.end():m.end() + 3000]
             # Escala nova do interior, ou alteração de escala ("ALTERAR a Portaria
             # 635/2026 ... nos seguintes termos:" seguida de "Plantão do Polo ...")
@@ -669,7 +676,8 @@ def extrair_escala_plantao_polo(pdf_bytes: bytes, data_pub: str) -> list:
                             bloco = {"nome": cel[0] or None, "civel": cel[2:], "assessoria": []}
                             grupos[-1]["blocos"].append(bloco)
                             ultima = bloco["civel"]
-                        elif bloco is not None and rotulo.startswith("assessor"):
+                        # "Assess oria": o rótulo às vezes fica partido (Edição 2791)
+                        elif bloco is not None and rotulo.replace(" ", "").startswith("assessor"):
                             bloco["assessoria"] = cel[2:]
                             ultima = bloco["assessoria"]
                             if cel[0] and not bloco["nome"]:
@@ -763,12 +771,7 @@ def parse_portarias(text: str, state: dict) -> dict:
     api_key = os.environ.get("ANTHROPIC_API_KEY_COMPLETO") or os.environ.get("ANTHROPIC_API_KEY")
     client = Anthropic(api_key=api_key)
 
-    msg = client.messages.create(
-        model="claude-haiku-4-5-20251001",
-        max_tokens=4096,
-        messages=[{
-            "role": "user",
-            "content": f"""Analise este texto do Diário Oficial da Defensoria Pública do Estado do Amazonas.
+    prompt = f"""Analise este texto do Diário Oficial da Defensoria Pública do Estado do Amazonas.
 
 Identifique TODAS as portarias (e resoluções) que mencionam o Polo Médio Amazonas ou qualquer de seus integrantes (defensores, servidores, estagiários) ou cidades do polo (Itacoatiara, São Sebastião do Uatumã, Itapiranga, Urucurituba, Urucará, Silves).
 
@@ -827,23 +830,35 @@ REGRAS:
 - Use "comarca" somente quando o texto citar uma das 6 cidades do polo; cidades de outros polos (Manaus, Manacapuru, Novo Airão etc.) não contam
 - Blocos entre [TABELA — pág. N] e [FIM DA TABELA] são tabelas do PDF (anexos de portarias, como a classificação de concurso de remoção), uma linha por registro com as células separadas por " | " e o cabeçalho (ex.: DEFENSOR | ORIGEM | DESTINO) numa das primeiras linhas. Atribua a tabela à portaria da qual ela é anexo, inclua nos "trechos" CADA linha que envolva o polo (como origem OU destino), respeitando a direção origem → destino, e cite cada defensor envolvido no resumo
 - O mesmo conteúdo pode aparecer também, embaralhado, no texto corrido antes da tabela — nesse caso confie na versão da tabela
+- O JSON precisa ser válido: aspas duplas DENTRO de um texto (ex.: pela letra "F") devem ser escritas como \\" ou trocadas por aspas simples
 
 TRECHOS DO DIÁRIO OFICIAL (janelas de contexto em volta das menções):
-{trechos}""",
-        }],
-    )
+{trechos}"""
 
-    total = registrar_uso(state, msg.usage.input_tokens, msg.usage.output_tokens)
-    save_state(state)
+    # Resposta que não é JSON válido NÃO pode virar "sem portarias": a edição
+    # seria marcada como processada e nunca mais revista (Edição 2791, Portaria
+    # 1286/2026 — trecho com letra "F" entre aspas sem escape). Tenta 2 vezes e,
+    # se ainda falhar, levanta erro: main() manda e-mail e não avança
+    # ultima_edicao, então a próxima execução tenta a edição de novo.
+    for tentativa in (1, 2):
+        msg = client.messages.create(
+            model="claude-haiku-4-5-20251001",
+            max_tokens=8192,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        registrar_uso(state, msg.usage.input_tokens, msg.usage.output_tokens)
+        save_state(state)
 
-    raw = msg.content[0].text
-    m = re.search(r"\{.*\}", raw, re.DOTALL)
-    if m:
-        try:
-            return json.loads(m.group())
-        except json.JSONDecodeError:
-            log.warning("Resposta do Claude não é JSON válido")
-    return {"tem_portarias": False, "portarias": []}
+        raw = msg.content[0].text
+        m = re.search(r"\{.*\}", raw, re.DOTALL)
+        if m:
+            try:
+                return json.loads(m.group())
+            except json.JSONDecodeError as e:
+                log.warning(f"Resposta do Claude não é JSON válido (tentativa {tentativa}): {e}")
+        else:
+            log.warning(f"Resposta do Claude sem JSON (tentativa {tentativa}, stop_reason={msg.stop_reason})")
+    raise RuntimeError("Resposta do Claude não é JSON válido após 2 tentativas")
 
 # ─── Filtro pós-Claude (determinístico) ─────────────────────────────────────
 

@@ -63,6 +63,20 @@ docs/
 
 ---
 
+## Estado atual (sessão 69 — 17/12/2026)
+
+**Implementado nesta sessão (automação do Diário Oficial):** a Portaria 1286/2026-GSPG (escala do
+recesso forense, Edição 2791) não entrou porque a resposta do Claude veio com JSON inválido e o
+script tratava isso como "sem portarias" e marcava a edição como lida. Agora tenta 2 vezes e, se
+falhar, manda e-mail de erro e não avança `ultima_edicao`. Leitura sem IA da escala corrigida para
+o cabeçalho do recesso ("20/12/2026 a 22/12/2026 (três dias)") e para o rótulo "Assess oria".
+Edição 2791 incluída à mão no JSON (Portarias 1285 e 1286 + CSV das escalas). Testado com o PDF
+real e API simulada; nas edições antigas de escala os defensores não mudaram.
+**Pendente (opcional):** as edições 2758–2781 têm `plantao_polo` com assessoria vazia por causa
+do mesmo rótulo; dá para regravar com o extrator corrigido.
+**Pendente (usuária):** cadastrar no Plantão o lote do recesso (Diário Oficial → Edição 2791 →
+"📋 Copiar CSV" → Plantão → Importar CSV).
+
 ## Estado atual (sessão 68 — 15/12/2026)
 
 **Implementado nesta sessão (formulário de afastamento → Coordenação do Polo):** o seletor de

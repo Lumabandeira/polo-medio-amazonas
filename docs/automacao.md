@@ -25,6 +25,18 @@ portarias no Diário Oficial do site. Secret `FIREBASE_SERVICE_ACCOUNT` ficou se
 
 **Não precisa de `FIREBASE_SERVICE_ACCOUNT`** — sem escrita no Firestore.
 
+### Resposta do Claude inválida (sessão 69)
+
+Antes, se a resposta do Claude não fosse JSON válido, `parse_portarias()` devolvia "sem
+portarias" e a edição era marcada como processada (`ultima_edicao`) — **nunca mais revista**.
+Foi o que aconteceu com a Edição 2791 (16/12/2026, Portaria 1286/2026-GSPG, escala do recesso
+forense): o log de 17/12 mostra "Resposta do Claude não é JSON válido" seguido de "sem portarias
+relevantes ao polo" (provável causa: o trecho `pela letra "F"` copiado sem escapar as aspas).
+Agora: o prompt pede aspas escapadas, `max_tokens` 8192, até 2 tentativas e, se ainda falhar,
+`RuntimeError` → `main()` manda e-mail de erro e **não** avança `ultima_edicao`, então a próxima
+execução tenta a edição de novo. A Edição 2791 foi incluída à mão no JSON (Portarias 1285 e
+1286 + `plantao_polo`).
+
 ### Termos-gatilho
 
 1. `"Polo\s+(?:do\s+)?Médio\s+Amazonas"`
@@ -145,6 +157,15 @@ cabeçalho de semanas; colunas estreitas que partem palavras no meio sem hífen 
 palavra conhecida do vocabulário tirado do próprio JSON do DO + designações
 (`_vocabulario_nomes()`). Validado nas edições 2644, 2660, 2686, 2714, 2731 e 2739 (backfill já feito) —
 a 2686 bate 100% com o seed da Portaria 764 (`PLANTAO_SEED_2026`).
+
+**Escala do recesso forense (sessão 69, Edição 2791):** o anexo da Portaria 1286/2026-GSPG usa
+períodos de 2–3 dias com cabeçalho `"20/12/2026 a 22/12/2026 (três dias)"` (sem o `"NN)"` e com
+a duração entre parênteses) — `_RE_SEMANA` passou a aceitar os dois formatos. O rótulo
+"Assess|oria" partido não era reconhecido e a assessoria saía vazia (também nas edições 2758,
+2764, 2767, 2771, 2776, 2777 e 2781, já gravadas assim no JSON); agora o rótulo é comparado sem
+espaços. O inciso da portaria que termina em "." avançava até o rodapé de assinatura da página;
+agora é cortado ali. Conferido: nas edições 2686–2781 os defensores extraídos não mudaram, só
+apareceram as assessorias que faltavam.
 
 ### Saída
 

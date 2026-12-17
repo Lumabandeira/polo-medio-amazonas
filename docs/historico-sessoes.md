@@ -4,6 +4,17 @@
 
 ---
 
+## Sessão 69 — 17/12/2026
+
+- **Diário Oficial → Portaria 1286/2026-GSPG não entrou** (escala de plantão do recesso forense,
+  Edição 2791, publicada no site em 16/12 às 22:49 de Manaus). A execução de 17/12 (10:54) leu a
+  edição, mas a resposta do Claude veio com JSON inválido e o script tratou como "sem portarias",
+  marcando a edição como processada. Corrigido: 2 tentativas e, se falhar, erro com e-mail sem
+  avançar a edição. A leitura da escala sem IA também falhou (cabeçalho de período diferente do
+  trimestral) e foi corrigida, junto com a assessoria vazia ("Assess oria"). Edição 2791 incluída
+  à mão (Portarias 1285 — Miguel cumulativo em Rio Preto da Eva de 14/01 a 31/03/2027 — e 1286,
+  com o CSV das 8 escalas do Polo). Ver `docs/automacao.md`.
+
 ## Sessão 68 — 15/12/2026
 
 - **Coordenação do Polo → próprio afastado como substituto:** no formulário de afastamento, o
