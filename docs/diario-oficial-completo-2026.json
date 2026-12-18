@@ -8470,5 +8470,51 @@
       "numero": "PORTARIA Nº 1286/2026-GSPG/DPE/AM",
       "texto": "ESTABELECER a escala de Plantão dos Polos do Interior e Unidades da Região Metropolitana, para o período de 20/12/2026 a 06/01/2027, conforme anexos."
     }
+  },
+  {
+    "edicao": 2792,
+    "data": "2026-12-17",
+    "data_formatada": "17/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2792-2026__publicada_em_17_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 1272/2026-GSPG/DPE/AM",
+        "sei": "26.0.000017163-7",
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "defensor",
+          "designacoes",
+          "comarca"
+        ],
+        "trechos": [
+          "IV - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Ênio Jorge Lima Barbalho Júnior para atuar na 7ª Defensoria Pública do Polo do Médio Amazonas (São Sebastião do Uatumã), no período de 1º de janeiro de 2027 a 31 de março de 2027;",
+          "V - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Pedro Henrique Pereira Paiva para atuar na 8ª Defensoria Pública do Polo do Médio Amazonas (Itapiranga), no período de 1º de janeiro de 2027 a 31 de março de 2027;",
+          "VI - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Rodolfo Pinheiro Bernardo Lôbo para atuar na 9ª Defensoria Pública do Polo do Médio Amazonas (Urucurituba), no período de 1º de janeiro de 2027 a 31 de março de 2027;",
+          "VII - DESIGNAR, cumulativamente, a Defensora Pública de 3ª Classe Emilly Bianca Ferreira dos Santos para atuar na 10ª Defensoria Pública do Polo do Médio Amazonas (Urucará), no período de 1º de janeiro de 2027 a 31 de março de 2027;",
+          "VIII - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Miguel Eduardo de Azevedo Martins Filho para atuar na 11ª Defensoria Pública do Polo do Médio Amazonas (Silves), no período de 1º de janeiro de 2027 a 31 de março de 2027;",
+          "IX - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Miguel Eduardo de Azevedo Martins Filho para atuar na 12ª Defensoria Pública do Polo do Médio Amazonas (Silves), no período de 1º de janeiro de 2027 a 31 de março de 2027;"
+        ],
+        "resumo": "Designa defensores públicos para atuação cumulativa em comarcas do Polo do Médio Amazonas (São Sebastião do Uatumã, Itapiranga, Urucurituba, Urucará e Silves) no período de janeiro a março de 2027"
+      },
+      {
+        "numero": "Portaria Nº 1288/2026-GSPG/DPE/AM",
+        "sei": "26.0.000017746-5",
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "defensor",
+          "designacoes",
+          "comarca"
+        ],
+        "trechos": [
+          "I - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Eliaquim Antunes de Souza Santos para atuar na 1ª Defensoria Pública do Polo do Médio Amazonas, nos dias 15 e 18 de janeiro de 2027;",
+          "II - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Eliaquim Antunes de Souza Santos para atuar na 2ª Defensoria Pública do Polo do Médio Amazonas, nos dias 15 e 18 de janeiro de 2027;",
+          "III - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Pedro Henrique Pereira Paiva para atuar na 7ª Defensoria Pública do Polo do Médio Amazonas (São Sebastião do Uatumã), nos dias 15 e 18 de janeiro de 2027;"
+        ],
+        "resumo": "Designa defensores públicos para atuação cumulativa em defensorias do Polo do Médio Amazonas nos dias 15 e 18 de janeiro de 2027"
+      }
+    ]
   }
 ]
