@@ -35,7 +35,7 @@
 
 | Órgão | Titular | Desde | Ato |
 |-------|---------|-------|-----|
-| Coordenação do Polo Médio Amazonas | Emilly Bianca Ferreira dos Santos | 29/04/2026 | Portaria nº 426/2026-GSPG/DPE/AM (DO de 29/04/2026) |
+| Coordenação do Polo Médio Amazonas | Miguel Eduardo de Azevedo Martins Filho | 01/11/2026 | Portaria nº 1203/2026-GSPG/DPE/AM (DO de 10/11/2026) |
 
 > Chave `coord` em `defensorias` no `docs/designacoes-2026.json`. Nas férias/folgas/licenças da
 > coordenadora, outro membro do polo assume — registrado no formulário de afastamento como as DPs.

@@ -165,7 +165,7 @@ adicionados na sessão 50: `meta_trimestral` → 🎯 Meritocracia, `estagio` �
 
 Desde a sessão 55, `docs/designacoes-2026.json` tem em `defensorias` a chave **`coord`**
 ("Coordenação do Polo Médio Amazonas", área "Coordenação administrativa do Polo"; titulares:
-`emilly` de 01/05 a 31/10/2026 — Portaria nº 414/2026-GSPG; `miguel` desde 01/11/2026 — Portaria nº 1203/2026-GSPG). Ela usa todo o mecanismo das DPs:
+`emilly` de 01/05 a 31/10/2026 — Portaria nº 426/2026-GSPG; `miguel` desde 01/11/2026 — Portaria nº 1203/2026-GSPG). Ela usa todo o mecanismo das DPs:
 linha da tabela "Designações Atuais" (sempre depois da 12ª), ✏️ (`titulares_admin/coord`),
 card do defensor em "Defensores Públicos", bloco de substitutos no formulário de afastamento
 (`getDPsDoDefensor()` → `designacoes_dp[].dp = 'coord'`), popup do Calendário e Lista de

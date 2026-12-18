@@ -69,7 +69,9 @@ docs/
 livre, com erros) virou histórico montado pelo site: titulares de `coord` + substitutos da coordenação
 nos afastamentos + `coordenacao_historico` do `docs/designacoes-2026.json` (atos de jan–mai/2026).
 Futuras → atual → anteriores, 5 visíveis e o resto num botão; número da portaria é link do Diário.
-Base corrigida: Emilly = Portaria 414/2026 desde 01/05/2026 (a 426/2026 é de estágio). Testado no
+Emilly = Portaria 426/2026-GSPG, a contar de 01/05/2026 (Edição 2640, título na pág. 9 e inciso VI na
+pág. 10). A IA tinha gravado "414/2026" no JSON do Diário Oficial (corrigido): o número da portaria deve
+ser conferido no PDF, pelo último título antes do inciso. As 13 designações foram conferidas assim. Testado no
 navegador local com os dados reais simulados (hoje, 10, 17 e 18/01/2027; desktop e 375px).
 Ver `docs/site/estrutura-html.md` (seção "Coordenação do Polo").
 Também: vista "📈 Linha do tempo" ao lado da "📋 Lista" (que segue como padrão), com faixas de titulares e
