@@ -2398,6 +2398,28 @@
             background: #fff; color: #1d4ed8; font: inherit; font-weight: 600; cursor: pointer; }
         .coord-toggle:hover { background: #eff6ff; }
         @media (max-width: 900px) { .coord-linha { grid-template-columns: 1fr; gap: 3px; } }
+        .coord-vistas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .coord-vistas button { padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+            color: #334155; font: inherit; font-weight: 600; cursor: pointer; }
+        .coord-vistas button[aria-pressed="true"] { background: #1e40af; border-color: #1e40af; color: #fff; }
+        .coord-tempo-scroll { overflow-x: auto; padding-bottom: 6px; }
+        .coord-tempo { position: relative; padding-top: 22px; }
+        .coord-faixa-rotulo { margin: 8px 0 4px; font-size: 0.85em; font-weight: 600; color: #475569; }
+        .coord-faixa-rotulo span { position: sticky; left: 0; }
+        .coord-faixa { position: relative; height: 46px; background: #f1f5f9; border-radius: 6px; }
+        .coord-barra { position: absolute; top: 4px; height: 38px; padding: 0 8px; border: 2px solid; border-radius: 5px;
+            font: inherit; font-size: 0.85em; font-weight: 600; text-align: left; white-space: nowrap; overflow: hidden;
+            text-overflow: ellipsis; cursor: pointer; }
+        .coord-barra-titular { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+        .coord-barra-substituto { background: #fed7aa; border-color: #ea580c; padding: 0; }
+        .coord-barra.futura { border-style: dashed; background: #fff; }
+        .coord-barra[aria-pressed="true"] { box-shadow: 0 0 0 2px #0f172a; z-index: 1; }
+        .coord-eixo { position: relative; height: 20px; margin-top: 6px; font-size: 0.78em; color: #64748b; }
+        .coord-eixo span { position: absolute; padding-left: 4px; border-left: 1px solid #cbd5e1; white-space: nowrap; }
+        .coord-hoje { position: absolute; top: 0; bottom: 26px; border-left: 2px solid #dc2626; pointer-events: none; z-index: 2; }
+        .coord-hoje span { position: absolute; top: 0; right: 5px; font-size: 0.8em; font-weight: 700; color: #dc2626; }
+        .coord-dica { margin: 10px 0 0; font-size: 0.85em; color: #64748b; }
+        #coord-detalhe { margin-top: 12px; }
 
         .cat-coordenacao       { background: #fce7f3; color: #9d174d; }
         .cat-designacoes       { background: #d1fae5; color: #065f46; }
@@ -5428,25 +5450,113 @@
                 : esc(rotulo);
         }
 
-        function renderCoordenacao() {
-            const el = document.getElementById('coordenacao-historico');
-            if (!el || !jsonDesignacoes) return;
+        function _coordLinhaHtml(r) {
             const SITUACAO = { futura: '🔵 Futura', atual: '🟢 Atual', afastado: '🟡 Titular (afastado)', anterior: '⚪ Anterior' };
-            const linha = r => `<div class="coord-linha coord-${r.situacao}">
+            return `<div class="coord-linha coord-${r.situacao}">
                     <span class="coord-situacao">${SITUACAO[r.situacao]}</span>
                     <strong class="coord-nome">${esc(_resolverNomeDefensor(r.defensor))}</strong>
                     <span class="coord-periodo">${r.fim ? `${formatarData(r.inicio)} a ${formatarData(r.fim)}` : `A partir de ${formatarData(r.inicio)}`}</span>
                     <span class="coord-portaria">${_coordPortariaHtml(r)}</span>
                 </div>`;
-            const regs = _coordRegistros();
+        }
+
+        function _coordListaHtml(regs) {
             const ocultos = regs.slice(COORD_MAX_VISIVEIS);
-            el.innerHTML = (regs.slice(0, COORD_MAX_VISIVEIS).map(linha).join('') || '<p>Nenhuma designação cadastrada.</p>') +
+            return regs.slice(0, COORD_MAX_VISIVEIS).map(_coordLinhaHtml).join('') +
                 (ocultos.length ? `
-                <div id="coord-antigas" ${_coordExpandido ? '' : 'hidden'}>${ocultos.map(linha).join('')}</div>
+                <div id="coord-antigas" ${_coordExpandido ? '' : 'hidden'}>${ocultos.map(_coordLinhaHtml).join('')}</div>
                 <button type="button" class="coord-toggle" aria-controls="coord-antigas" aria-expanded="${_coordExpandido}"
                     onclick="_coordExpandido = !_coordExpandido; renderCoordenacao()">${_coordExpandido
                         ? '▲ Ocultar designações anteriores'
                         : `▼ Ver designações anteriores (${ocultos.length})`}</button>` : '');
+        }
+
+        // Linha do tempo: mesma lista de registros, em duas faixas (titulares e substitutos)
+        let _coordVista = 'lista';        // 'lista' | 'tempo'
+        let _coordDesdeInicio = false;    // false = últimos 12 meses + futuras
+        let _coordSelecionado = null;     // chave da barra com os detalhes abertos
+        let _coordRegsTempo = [];
+
+        const _coordChave = r => [r.tipo, r.defensor, r.inicio].join('|');
+        const _coordDiaNum = iso => Math.round(Date.parse(iso + 'T12:00:00Z') / 864e5);
+
+        function _coordTempoHtml(regs) {
+            const hoje = _isoLocal(new Date());
+            const inicioMes = (iso, delta) => {
+                const [a, m] = iso.split('-').map(Number);
+                return new Date(Date.UTC(a, m - 1 + delta, 1, 12)).toISOString().slice(0, 10);
+            };
+            const primeiro = regs.reduce((min, r) => r.inicio < min ? r.inicio : min, hoje);
+            const dozeMeses = inicioMes(hoje, -12);
+            const temAntigas = regs.some(r => r.fim && r.fim < dozeMeses);
+            const de = _coordDesdeInicio || primeiro > dozeMeses ? inicioMes(primeiro, 0) : dozeMeses;
+            const ultimo = regs.reduce((max, r) => (r.fim || r.inicio) > max ? (r.fim || r.inicio) : max, hoje);
+            const ate = inicioMes(ultimo, 1); // 1º dia do mês seguinte (exclusivo)
+            const ini = _coordDiaNum(de), total = _coordDiaNum(ate) - ini;
+            const pct = iso => (_coordDiaNum(iso) - ini) / total * 100;
+
+            _coordRegsTempo = regs.filter(r => !r.fim || r.fim >= de);
+            const sel = _coordRegsTempo.find(r => _coordChave(r) === _coordSelecionado) ||
+                _coordRegsTempo.find(r => r.situacao === 'atual') || _coordRegsTempo[0];
+
+            const barra = (r, i) => {
+                const x = Math.max(0, pct(r.inicio));
+                const fim = r.fim ? (_coordDiaNum(r.fim) + 1 - ini) / total * 100 : 100;
+                const nome = _resolverNomeDefensor(r.defensor);
+                const periodo = r.fim ? `${formatarData(r.inicio)} a ${formatarData(r.fim)}` : `a partir de ${formatarData(r.inicio)}`;
+                const curto = jsonDesignacoes.defensores[r.defensor]?.nome_curto || nome;
+                return `<button type="button" class="coord-barra coord-barra-${r.tipo}${r.situacao === 'futura' ? ' futura' : ''}"
+                    style="left:${x.toFixed(3)}%;width:max(${(fim - x).toFixed(3)}%, 10px)" data-i="${i}" aria-pressed="${r === sel}"
+                    title="${_escAttr(`${nome} — ${periodo}`)}" aria-label="${_escAttr(`${nome}, ${periodo}`)}"
+                    onclick="_coordSelecionar(${i})">${r.tipo === 'titular' ? esc(curto) : ''}</button>`;
+            };
+            const faixa = tipo => _coordRegsTempo.map((r, i) => r.tipo === tipo ? barra(r, i) : '').join('');
+
+            const NOMES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+            const meses = [];
+            for (let m = de; m < ate; m = inicioMes(m, 1)) meses.push(m);
+            const eixo = meses.map((m, i) => `<span style="left:${pct(m).toFixed(3)}%">${NOMES[+m.slice(5, 7) - 1]}${
+                i === 0 || m.slice(5, 7) === '01' ? '/' + m.slice(2, 4) : ''}</span>`).join('');
+
+            return `
+                <div class="coord-tempo-scroll" tabindex="0" aria-label="Linha do tempo da coordenação">
+                    <div class="coord-tempo" style="min-width:${meses.length * 62}px">
+                        <div class="coord-hoje" style="left:${((_coordDiaNum(hoje) + 0.5 - ini) / total * 100).toFixed(3)}%"><span>Hoje</span></div>
+                        <div class="coord-faixa-rotulo"><span>Titulares</span></div>
+                        <div class="coord-faixa">${faixa('titular')}</div>
+                        <div class="coord-faixa-rotulo"><span>Substitutos</span></div>
+                        <div class="coord-faixa">${faixa('substituto')}</div>
+                        <div class="coord-eixo">${eixo}</div>
+                    </div>
+                </div>
+                <div id="coord-detalhe" aria-live="polite">${sel ? _coordLinhaHtml(sel) : ''}</div>
+                <p class="coord-dica">Clique numa barra para ver o período e a portaria. Borda tracejada = designação futura.</p>
+                ${temAntigas ? `<button type="button" class="coord-toggle" onclick="_coordDesdeInicio = !_coordDesdeInicio; renderCoordenacao()">${
+                    _coordDesdeInicio ? 'Ver só os últimos 12 meses' : 'Ver desde o início'}</button>` : ''}`;
+        }
+
+        function _coordSelecionar(i) {
+            const r = _coordRegsTempo[i];
+            if (!r) return;
+            _coordSelecionado = _coordChave(r);
+            document.querySelectorAll('#coordenacao-historico .coord-barra').forEach(b =>
+                b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+            document.getElementById('coord-detalhe').innerHTML = _coordLinhaHtml(r);
+        }
+
+        function renderCoordenacao() {
+            const el = document.getElementById('coordenacao-historico');
+            if (!el || !jsonDesignacoes) return;
+            const regs = _coordRegistros();
+            if (!regs.length) { el.innerHTML = '<p>Nenhuma designação cadastrada.</p>'; return; }
+            const botao = (vista, rotulo) => `<button type="button" aria-pressed="${_coordVista === vista}"
+                onclick="_coordVista = '${vista}'; renderCoordenacao()">${rotulo}</button>`;
+            el.innerHTML = `<div class="coord-vistas" role="group" aria-label="Formato de exibição">
+                    ${botao('lista', '📋 Lista')}${botao('tempo', '📈 Linha do tempo')}
+                </div>` + (_coordVista === 'tempo' ? _coordTempoHtml(regs) : _coordListaHtml(regs));
+            // Em tela estreita a linha rola para o lado: abre com "Hoje" à vista
+            const rolagem = el.querySelector('.coord-tempo-scroll');
+            if (rolagem) rolagem.scrollLeft = el.querySelector('.coord-hoje').offsetLeft - rolagem.clientWidth * 0.6;
         }
 
         // Registra labels legíveis para chaves de DPs vagas (ex: "dp12-vaga" → "12ª DP (vaga)")

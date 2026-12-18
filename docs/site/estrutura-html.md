@@ -194,6 +194,11 @@ coordenação em `afastamentos_admin`; (3) `coordenacao_historico` em `docs/desi
 início decrescente; 5 visíveis (`COORD_MAX_VISIVEIS`) e o resto no botão "Ver designações anteriores".
 Durante uma substituição, o substituto é "Atual" e o titular "Titular (afastado)". Substituto que é o
 próprio titular não vira linha. O número da portaria é o link do Diário Oficial.
+**Duas vistas (mesmos registros):** botões "📋 Lista" (padrão) e "📈 Linha do tempo" (`_coordVista`).
+A linha do tempo (`_coordTempoHtml()`) tem uma faixa de titulares e outra de substitutos, marca "Hoje",
+borda tracejada nas futuras e, ao clicar numa barra (`_coordSelecionar()`), mostra a mesma linha da lista
+com o link da portaria. Abre nos últimos 12 meses + futuras; "Ver desde o início" mostra o resto (só
+aparece quando há designação mais antiga). Em tela estreita rola para o lado e abre em "Hoje".
 **Para corrigir uma linha:** editar o titular (✏️ da Coordenação) ou o afastamento de origem.
 
 ## Trabalho em Trânsito (tipo especial dentro de Afastamentos)

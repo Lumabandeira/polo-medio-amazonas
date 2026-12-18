@@ -13,6 +13,9 @@ Futuras → atual → anteriores, 5 visíveis e o resto num botão; número da p
 Base corrigida: Emilly = Portaria 414/2026 desde 01/05/2026 (a 426/2026 é de estágio). Testado no
 navegador local com os dados reais simulados (hoje, 10, 17 e 18/01/2027; desktop e 375px).
 Ver `docs/site/estrutura-html.md` (seção "Coordenação do Polo").
+Também: vista "📈 Linha do tempo" ao lado da "📋 Lista" (que segue como padrão), com faixas de titulares e
+substitutos, marca "Hoje" e detalhes ao clicar (`_coordTempoHtml()`). Testado localmente (hoje,
+10/01/2027 e 06/2027; desktop e 375px).
 **Cadastro (pelo site):** designações da Portaria 1272/2026-GSPG (Edição 2792) nas DPs 7 a 12,
 01/01 a 31/03/2027. A partir de 01/04/2027 essas DPs ficam sem defensor até a próxima portaria.
 
