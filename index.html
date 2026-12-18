@@ -2384,6 +2384,21 @@
         .cat-comarca           { background: #fef9c3; color: #854d0e; }
         .cat-projeto           { background: #e0f2fe; color: #0c4a6e; }
         .cat-plantao           { background: #fef3c7; color: #78350f; }
+        /* Histórico da Coordenação do Polo */
+        .coord-linha { display: grid; grid-template-columns: 165px 1fr 205px 310px; gap: 12px; align-items: center;
+            padding: 11px 12px; border-bottom: 1px solid #e2e8f0; border-left: 4px solid #cbd5e1; }
+        .coord-futura { border-left-color: #3b82f6; }
+        .coord-atual { border-left-color: #22c55e; background: #f0fdf4; }
+        .coord-afastado { border-left-color: #eab308; }
+        .coord-situacao { font-size: 0.85em; font-weight: 600; }
+        .coord-portaria a { color: #2563eb; font-weight: 600; text-decoration: none; }
+        .coord-portaria a:hover { text-decoration: underline; }
+        .coord-sem-portaria { color: #94a3b8; font-size: 0.9em; }
+        .coord-toggle { margin-top: 14px; padding: 8px 16px; border: 1px solid #3b82f6; border-radius: 8px;
+            background: #fff; color: #1d4ed8; font: inherit; font-weight: 600; cursor: pointer; }
+        .coord-toggle:hover { background: #eff6ff; }
+        @media (max-width: 900px) { .coord-linha { grid-template-columns: 1fr; gap: 3px; } }
+
         .cat-coordenacao       { background: #fce7f3; color: #9d174d; }
         .cat-designacoes       { background: #d1fae5; color: #065f46; }
         .cat-meta_trimestral   { background: #ede9fe; color: #5b21b6; }
@@ -3837,23 +3852,9 @@
             </div>
 
             <div class="card">
-                <h2>
-                    <span id="regra_alternancia-titulo">🔄 Regra de Alternância para Atendimentos</span>
-                    <button class="btn-editar admin-only" id="edit-btn-regra_alternancia"
-                        onclick="iniciarEdicao('regra_alternancia')"><svg class="btn-icon-pen" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Editar</button>
-                    <button class="btn-salvar" id="save-btn-regra_alternancia" style="display:none"
-                        onclick="salvarSecao('regra_alternancia')">✓ Salvar</button>
-                    <button class="btn-cancelar" id="cancel-btn-regra_alternancia" style="display:none"
-                        onclick="cancelarEdicao('regra_alternancia')">✕ Cancelar</button>
-                </h2>
-                <div id="regra_alternancia-html" class="secao-editavel">
-                    <p><strong>Observação sobre alternância para Itacoatiara e Silves:</strong></p>
-                    <ul style="margin-left: 20px; margin-top: 10px;">
-                        <li>1ª e 2ª DP alternam para atendimentos de Família, Sucessões e Infância em Itacoatiara</li>
-                        <li>3ª e 4ª DP alternam para atendimentos de Cível, Registros e Previdenciário em Itacoatiara</li>
-                        <li>5ª e 6ª DP alternam para atendimentos de Criminal e Medidas Socioeducativas em Itacoatiara</li>
-                        <li>11ª e 12ª DP alternam para atendimentos de Silves</li>
-                    </ul>
+                <h2>📒 Coordenação</h2>
+                <div id="coordenacao-historico">
+                    <p style="text-align:center;padding:20px;color:var(--text-secondary);">⏳ Carregando coordenação...</p>
                 </div>
             </div>
 
@@ -5321,6 +5322,7 @@
                 renderCalendar();
                 renderDesignacoes();
                 renderListaSubstituicoes();
+                renderCoordenacao();
                 renderDetalhesAfastamentos();
                 if (document.getElementById('escala-semanal')?.classList.contains('active')) renderEscalaSemanal();
             } catch(e) {
@@ -5350,6 +5352,7 @@
                 });
                 _atualizarNomesVaga();
                 renderDefensorias();
+                renderCoordenacao();
                 renderDesignacoes();
                 renderCalendar();
                 populateDefensorDropdown();
@@ -5361,6 +5364,89 @@
             } catch(e) {
                 console.warn('Firestore titulares_admin:', e.message);
             }
+        }
+
+        // ── Histórico da Coordenação do Polo ────────────────────────────────
+        // Somente leitura, montado de 3 fontes: titulares da chave 'coord', substitutos da
+        // coordenação nos afastamentos (afastamentos_admin) e os atos antigos de
+        // `coordenacao_historico` em docs/designacoes-2026.json.
+        const COORD_MAX_VISIVEIS = 5;
+        let _coordExpandido = false;
+
+        function _coordRegistros() {
+            const titulares = (jsonDesignacoes?.defensorias?.[DP_COORD]?.historico_titulares || [])
+                .filter(h => h.defensor && h.inicio);
+            const lista = titulares.map(h => ({
+                tipo: 'titular', defensor: h.defensor, inicio: h.inicio, fim: h.fim || null,
+                portaria: h.portaria_entrada, url: h.do_entrada
+            }));
+            const semAcento = n => _normalizarNomeComparacao(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            Object.values(afastamentosFirestoreMap).forEach(reg => {
+                (reg.designacoes_dp || []).filter(d => String(d.dp) === DP_COORD).forEach(d => {
+                    (d.substitutos || []).forEach(sub => {
+                        const nome = sub.substituto === '_outro' ? sub.substituto_nome_externo : sub.substituto;
+                        if (!nome) return;
+                        const defensor = _resolverDefensor(nome);
+                        const inicio = sub.data_inicio || reg.data_inicio;
+                        const fim = sub.data_fim || reg.data_fim;
+                        // O próprio titular seguiu na coordenação durante o afastamento: não é nova designação.
+                        // Nome livre pode estar abreviado ("Miguel"), por isso compara também pelo começo.
+                        const tit = titulares.find(h => h.inicio <= inicio && (!h.fim || h.fim >= inicio));
+                        if (tit && (tit.defensor === defensor ||
+                            (semAcento(_resolverNomeDefensor(tit.defensor)) + ' ').startsWith(semAcento(nome) + ' '))) return;
+                        lista.push({ tipo: 'substituto', defensor, inicio, fim, portaria: sub.portaria_numero, url: sub.portaria_url });
+                    });
+                });
+            });
+            (jsonDesignacoes?.coordenacao_historico || []).forEach(h => lista.push({ ...h }));
+
+            const vistos = new Set();
+            const hoje = _isoLocal(new Date());
+            const unicos = lista.filter(r => {
+                const chave = [r.defensor, r.inicio, r.fim || ''].join('|');
+                return vistos.has(chave) ? false : vistos.add(chave);
+            });
+            const emCurso = r => r.inicio <= hoje && (!r.fim || r.fim >= hoje);
+            const temSubstitutoHoje = unicos.some(r => r.tipo === 'substituto' && emCurso(r));
+            unicos.forEach(r => {
+                if (r.inicio > hoje) r.situacao = 'futura';
+                else if (!emCurso(r)) r.situacao = 'anterior';
+                else r.situacao = r.tipo === 'titular' && temSubstitutoHoje ? 'afastado' : 'atual';
+            });
+            const ordem = { futura: 0, atual: 1, afastado: 2, anterior: 3 };
+            return unicos.sort((a, b) => ordem[a.situacao] - ordem[b.situacao] || b.inicio.localeCompare(a.inicio));
+        }
+
+        function _coordPortariaHtml(r) {
+            const url = /^https?:\/\//i.test(r.url || '') ? r.url : '';
+            const numero = (r.portaria || '').trim().replace(/^portaria\s*(n\s*[º°.]*)?\s*/i, 'Portaria nº ');
+            const rotulo = numero || (url ? _rotuloEdicaoDiario(url) : '');
+            if (!rotulo) return '<span class="coord-sem-portaria">Sem portaria cadastrada</span>';
+            return url
+                ? `<a href="${_escAttr(url)}" target="_blank" rel="noopener" title="Abrir no Diário Oficial">📄 ${esc(rotulo)}</a>`
+                : esc(rotulo);
+        }
+
+        function renderCoordenacao() {
+            const el = document.getElementById('coordenacao-historico');
+            if (!el || !jsonDesignacoes) return;
+            const SITUACAO = { futura: '🔵 Futura', atual: '🟢 Atual', afastado: '🟡 Titular (afastado)', anterior: '⚪ Anterior' };
+            const linha = r => `<div class="coord-linha coord-${r.situacao}">
+                    <span class="coord-situacao">${SITUACAO[r.situacao]}</span>
+                    <strong class="coord-nome">${esc(_resolverNomeDefensor(r.defensor))}</strong>
+                    <span class="coord-periodo">${r.fim ? `${formatarData(r.inicio)} a ${formatarData(r.fim)}` : `A partir de ${formatarData(r.inicio)}`}</span>
+                    <span class="coord-portaria">${_coordPortariaHtml(r)}</span>
+                </div>`;
+            const regs = _coordRegistros();
+            const ocultos = regs.slice(COORD_MAX_VISIVEIS);
+            el.innerHTML = (regs.slice(0, COORD_MAX_VISIVEIS).map(linha).join('') || '<p>Nenhuma designação cadastrada.</p>') +
+                (ocultos.length ? `
+                <div id="coord-antigas" ${_coordExpandido ? '' : 'hidden'}>${ocultos.map(linha).join('')}</div>
+                <button type="button" class="coord-toggle" aria-controls="coord-antigas" aria-expanded="${_coordExpandido}"
+                    onclick="_coordExpandido = !_coordExpandido; renderCoordenacao()">${_coordExpandido
+                        ? '▲ Ocultar designações anteriores'
+                        : `▼ Ver designações anteriores (${ocultos.length})`}</button>` : '');
         }
 
         // Registra labels legíveis para chaves de DPs vagas (ex: "dp12-vaga" → "12ª DP (vaga)")
@@ -12091,7 +12177,6 @@
 
         // ── Carregar conteúdo do Firestore ─────────────────────────────────
         const _SECOES_LS_KEYS = {
-            regra_alternancia: 'pma-regra-alternancia',
             ferias_folgas:     'pma-ferias-folgas'
         };
 
@@ -12101,7 +12186,7 @@
         }
 
         async function carregarConteudoFirestore() {
-            const secoes = ['regra_alternancia', 'ferias_folgas'];
+            const secoes = ['ferias_folgas'];
             // 1. Aplica localStorage de todas as seções de uma vez (síncrono) — elimina flash no F5
             for (const id of secoes) {
                 try {

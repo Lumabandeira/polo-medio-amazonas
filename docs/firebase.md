@@ -49,7 +49,7 @@ download aqui — o doc é legível por todos os logados.
 
 | doc | campos |
 |-----|--------|
-| `regra_alternancia` | `html`, `atualizado_por`, `atualizado_em` |
+| `regra_alternancia` | **legado** (sessão 70): texto livre antigo da seção Coordenação; não é mais lido nem gravado |
 | `ferias_folgas` | `html`, `atualizado_por`, `atualizado_em` |
 | `atribuicoes_resolucao` | `url`, `nome`, `atualizado_por`, `atualizado_em` |
 | `atribuicoes_celulas` | `celulas` (mapa `"N_campo": { html, cellStyle }`), `atualizado_por`, `atualizado_em` |

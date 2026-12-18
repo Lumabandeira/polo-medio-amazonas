@@ -4,6 +4,18 @@
 
 ---
 
+## Sessão 70 — 18/12/2026
+
+**Implementado nesta sessão (Coordenação → histórico automático):** o cartão "📒 Coordenação" (texto
+livre, com erros) virou histórico montado pelo site: titulares de `coord` + substitutos da coordenação
+nos afastamentos + `coordenacao_historico` do `docs/designacoes-2026.json` (atos de jan–mai/2026).
+Futuras → atual → anteriores, 5 visíveis e o resto num botão; número da portaria é link do Diário.
+Base corrigida: Emilly = Portaria 414/2026 desde 01/05/2026 (a 426/2026 é de estágio). Testado no
+navegador local com os dados reais simulados (hoje, 10, 17 e 18/01/2027; desktop e 375px).
+Ver `docs/site/estrutura-html.md` (seção "Coordenação do Polo").
+**Cadastro (pelo site):** designações da Portaria 1272/2026-GSPG (Edição 2792) nas DPs 7 a 12,
+01/01 a 31/03/2027. A partir de 01/04/2027 essas DPs ficam sem defensor até a próxima portaria.
+
 ## Sessão 69 — 17/12/2026
 
 - **Diário Oficial → Portaria 1286/2026-GSPG não entrou** (escala de plantão do recesso forense,

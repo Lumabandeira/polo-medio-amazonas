@@ -149,7 +149,6 @@ adicionados na sessão 50: `meta_trimestral` → 🎯 Meritocracia, `estagio` �
 
 | Seção | doc Firestore | Mecanismo |
 |-------|--------------|----------|
-| Regra de Alternância | `secoes/regra_alternancia` | contentEditable + RTE |
 | Férias/Folgas/Licenças dos Membros | `secoes/ferias_folgas` | contentEditable + RTE |
 | Atribuições — células da tabela | `secoes/atribuicoes_celulas` | contentEditable por TD + RTE |
 | Atribuições — link da resolução | `secoes/atribuicoes_resolucao` | form inline |
@@ -165,8 +164,8 @@ adicionados na sessão 50: `meta_trimestral` → 🎯 Meritocracia, `estagio` �
 ## Coordenação do Polo (órgão não numerado em `defensorias`)
 
 Desde a sessão 55, `docs/designacoes-2026.json` tem em `defensorias` a chave **`coord`**
-("Coordenação do Polo Médio Amazonas", área "Coordenação administrativa do Polo"; titular `emilly`
-desde 29/04/2026 — Portaria nº 426/2026-GSPG/DPE/AM). Ela usa todo o mecanismo das DPs:
+("Coordenação do Polo Médio Amazonas", área "Coordenação administrativa do Polo"; titulares:
+`emilly` de 01/05 a 31/10/2026 — Portaria nº 414/2026-GSPG; `miguel` desde 01/11/2026 — Portaria nº 1203/2026-GSPG). Ela usa todo o mecanismo das DPs:
 linha da tabela "Designações Atuais" (sempre depois da 12ª), ✏️ (`titulares_admin/coord`),
 card do defensor em "Defensores Públicos", bloco de substitutos no formulário de afastamento
 (`getDPsDoDefensor()` → `designacoes_dp[].dp = 'coord'`), popup do Calendário e Lista de
@@ -186,6 +185,16 @@ Substituições (rótulo "Coordenação do Polo" via `dpDisplayLabel()`).
   para `_opcoesSubstituto()` quando `dpKey === DP_COORD`; nas DPs o afastado continua fora da lista.
 - Afastamentos gravados antes da sessão 55 não têm a coordenação em `designacoes_dp`; é preciso
   reeditá-los para registrar quem assumiu.
+
+**📒 Coordenação (histórico automático, sessão 70):** o cartão abaixo da tabela de Designações deixou
+de ser texto livre (`secoes/regra_alternancia`, agora legado) e é montado por `renderCoordenacao()` /
+`_coordRegistros()`, somente leitura, de 3 fontes: (1) titulares de `coord`; (2) substitutos da
+coordenação em `afastamentos_admin`; (3) `coordenacao_historico` em `docs/designacoes-2026.json`
+(atos de jan–mai/2026 que não estão nos cadastros). Ordem: futuras → atual → anteriores, por data de
+início decrescente; 5 visíveis (`COORD_MAX_VISIVEIS`) e o resto no botão "Ver designações anteriores".
+Durante uma substituição, o substituto é "Atual" e o titular "Titular (afastado)". Substituto que é o
+próprio titular não vira linha. O número da portaria é o link do Diário Oficial.
+**Para corrigir uma linha:** editar o titular (✏️ da Coordenação) ou o afastamento de origem.
 
 ## Trabalho em Trânsito (tipo especial dentro de Afastamentos)
 
@@ -1112,7 +1121,6 @@ Sessão 62 (23/11/2026). Primeiro dia de cada estagiário e residente do Polo, p
 
 | Chave | Conteúdo |
 |-------|---------|
-| `pma-regra-alternancia` | HTML da seção Regra de Alternância |
 | `pma-ferias-folgas` | HTML da seção Férias/Folgas/Licenças |
 | `pma-atr-celulas` | células JSON de Atribuições |
 | `pma-adote-celulas` | células JSON de Adote |

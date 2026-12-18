@@ -61,7 +61,6 @@ localStorage.setItem('pma-xyz', JSON.stringify(celulas));
 
 | Seção | Chave localStorage | Firestore |
 |-------|-------------------|----------|
-| Regra de Alternância | `pma-regra-alternancia` | `secoes/regra_alternancia` |
 | Férias/Folgas/Licenças | `pma-ferias-folgas` | `secoes/ferias_folgas` |
 | Atribuições — células | `pma-atr-celulas` | `secoes/atribuicoes_celulas` |
 | Adote — células | `pma-adote-celulas` | `secoes/adote_celulas` |
