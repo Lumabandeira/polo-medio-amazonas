@@ -8516,5 +8516,47 @@
         "resumo": "Designa defensores públicos para atuação cumulativa em defensorias do Polo do Médio Amazonas nos dias 15 e 18 de janeiro de 2027"
       }
     ]
+  },
+  {
+    "edicao": 2793,
+    "data": "2026-12-18",
+    "data_formatada": "18/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2793-2026__publicada_em_18_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria não numerada (texto de 18/12/2026)",
+        "sei": "26.0.000017163-7",
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "defensor",
+          "substituicao",
+          "comarca"
+        ],
+        "trechos": [
+          "IV - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Ênio Jorge Lima Barbalho Júnior para atuar na 7ª Defensoria Pública do Polo do Médio Amazonas (São Sebastião do Uatumã), no período de 1º de janeiro de 2027 a 31 de março de 2027",
+          "V - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Pedro Henrique Pereira Paiva para atuar na 8ª Defensoria Pública do Polo do Médio Amazonas (Itapiranga), no período de 1º de janeiro de 2027 a 31 de março de 2027",
+          "VI - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Rodolfo Pinheiro Bernardo Lôbo para atuar na 9ª Defensoria Pública do Polo do Médio Amazonas (Urucurituba), no período de 1º de janeiro de 2027 a 31 de março de 2027",
+          "VII - DESIGNAR, cumulativamente, a Defensora Pública de 3ª Classe Emilly Bianca Ferreira dos Santos para atuar na 10ª Defensoria Pública do Polo do Médio Amazonas (Urucará), no período de 1º de janeiro de 2027 a 31 de março de 2027",
+          "VIII - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Miguel Eduardo de Azevedo Martins Filho para atuar na 11ª Defensoria Pública do Polo do Médio Amazonas (Silves), no período de 1º de janeiro de 2027 a 31 de março de 2027",
+          "IX - DESIGNAR, cumulativamente, o Defensor Público de 3ª Classe Miguel Eduardo de Azevedo Martins Filho para atuar na 12ª Defensoria Pública do Polo do Médio Amazonas (Silves), no período de 1º de janeiro de 2027 a 31 de março de 2027"
+        ],
+        "resumo": "Designa cumulativamente defensores públicos para atuar em defensorias do Polo Médio Amazonas (São Sebastião do Uatumã, Itapiranga, Urucurituba, Urucará e Silves) no período de 1º de janeiro a 31 de março de 2027"
+      },
+      {
+        "numero": "Resolução nº 50/2026-CSDPEAM",
+        "sei": null,
+        "sgi": null,
+        "categorias": [
+          "meta_trimestral"
+        ],
+        "trechos": [
+          "Estabelece as metas para o 1º trimestre do ano de 2027",
+          "Art. 1º Ficam estabelecidos os critérios de elegibilidade e as metas a serem aplicadas para o 1º trimestre de 2027, a contar do dia 1º de janeiro de 2027, servindo estas de parâmetro para promoção, prêmio de produtividade e adicional de desempenho."
+        ],
+        "resumo": "Estabelece critérios de elegibilidade e metas para o 1º trimestre de 2027 para bonificação, prêmio de produtividade e adicional de desempenho"
+      }
+    ]
   }
 ]
