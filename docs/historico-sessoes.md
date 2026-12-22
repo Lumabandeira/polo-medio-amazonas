@@ -21,6 +21,13 @@ substitutos, marca "Hoje" e detalhes ao clicar (`_coordTempoHtml()`). Testado lo
 **Cadastro (pelo site):** designações da Portaria 1272/2026-GSPG (Edição 2792) nas DPs 7 a 12,
 01/01 a 31/03/2027. A partir de 01/04/2027 essas DPs ficam sem defensor até a próxima portaria.
 
+**22/12/2026 — Portarias 1287 e 1288/2026 (Edição 2792):** a IA da automação gravou o texto da 1287
+(Eliaquim na 1ª e 2ª DP, Pedro Paiva na 7ª, dias 15 e 18/01/2027) com o número da 1288, e o texto da
+1288 se perdeu. Separadas à mão no JSON, conferidas no PDF. Coordenação atualizada pelo site: Miguel até
+06/01/2027, Ênio de 07/01 a 31/03/2027 (1288, posterior à 1147, que ia até 17/01), Miguel de novo em 01/04.
+**Pendente:** é o 2º caso de número trocado (o 1º foi 414/426, Edição 2640) — conferir as demais edições
+de 2026 e fazer a automação checar se cada trecho está sob o número da portaria.
+
 ## Sessão 69 — 17/12/2026
 
 - **Diário Oficial → Portaria 1286/2026-GSPG não entrou** (escala de plantão do recesso forense,

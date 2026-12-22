@@ -141,7 +141,12 @@
         { "defensor": "emilly", "inicio": "2026-05-01", "fim": "2026-10-31",
           "portaria_entrada": "PORTARIA Nº 426/2026-GSPG/DPE/AM", "do_entrada": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/04/Edicao_2640-2026__publicada_em_29_abril_de_2026.pdf",
           "portaria_saida": "PORTARIA Nº 1203/2026-GSPG/DPE/AM", "do_saida": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/11/Edicao_2769-2026__publicada_em_10_novembro_de_2026.pdf" },
-        { "defensor": "miguel", "inicio": "2026-11-01", "fim": null,
+        { "defensor": "miguel", "inicio": "2026-11-01", "fim": "2027-01-06",
+          "portaria_entrada": "PORTARIA Nº 1203/2026-GSPG/DPE/AM", "do_entrada": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/11/Edicao_2769-2026__publicada_em_10_novembro_de_2026.pdf",
+          "portaria_saida": "PORTARIA Nº 1288/2026-GSPG/DPE/AM", "do_saida": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2792-2026__publicada_em_17_dezembro_de_2026.pdf" },
+        { "defensor": "enio", "inicio": "2027-01-07", "fim": "2027-03-31",
+          "portaria_entrada": "PORTARIA Nº 1288/2026-GSPG/DPE/AM", "do_entrada": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2792-2026__publicada_em_17_dezembro_de_2026.pdf" },
+        { "defensor": "miguel", "inicio": "2027-04-01", "fim": null,
           "portaria_entrada": "PORTARIA Nº 1203/2026-GSPG/DPE/AM", "do_entrada": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/11/Edicao_2769-2026__publicada_em_10_novembro_de_2026.pdf" }
       ]
     }

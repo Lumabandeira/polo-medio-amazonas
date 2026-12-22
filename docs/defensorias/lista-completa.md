@@ -35,7 +35,7 @@
 
 | Órgão | Titular | Desde | Ato |
 |-------|---------|-------|-----|
-| Coordenação do Polo Médio Amazonas | Miguel Eduardo de Azevedo Martins Filho | 01/11/2026 | Portaria nº 1203/2026-GSPG/DPE/AM (DO de 10/11/2026) |
+| Coordenação do Polo Médio Amazonas | Miguel Eduardo de Azevedo Martins Filho | 01/11/2026 | Portaria nº 1203/2026-GSPG/DPE/AM (DO de 10/11/2026) — de 07/01 a 31/03/2027: Ênio (Portaria nº 1288/2026-GSPG, DO de 17/12/2026) |
 
 > Chave `coord` em `defensorias` no `docs/designacoes-2026.json`. Nas férias/folgas/licenças da
 > coordenadora, outro membro do polo assume — registrado no formulário de afastamento como as DPs.
