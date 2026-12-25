@@ -8599,5 +8599,27 @@
         "resumo": "Designa defensores públicos para atuação cumulativa no Polo Médio Amazonas (3ª, 11ª e 12ª DP, Silves) em janeiro de 2027"
       }
     ]
+  },
+  {
+    "edicao": 2797,
+    "data": "2026-12-24",
+    "data_formatada": "24/12/2026",
+    "url": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2797-2026__publicada_em_24_dezembro_de_2026.pdf",
+    "portarias": [],
+    "portarias_estruturadas": [
+      {
+        "numero": "Portaria Nº 186/2026-CG/DPE/AM",
+        "sei": null,
+        "sgi": null,
+        "categorias": [
+          "polo_medio",
+          "comarca"
+        ],
+        "trechos": [
+          "04 à 07/05/2027 | Polo Médio Amazonas (Itacoatiara)"
+        ],
+        "resumo": "Publica pauta de correição do Polo Médio Amazonas (Itacoatiara) para 04 a 07/05/2027"
+      }
+    ]
   }
 ]
